@@ -40,7 +40,7 @@ All jobs run in parallel after the build step. A PR must pass all jobs to be mer
 Triggered on push to `main` only. Runs the same build/check/test sequence, then uses the [Changesets action](https://github.com/changesets/action) to:
 
 1. Open a "New Packages Release" PR if pending changesets exist (`bun run version`).
-2. Publish packages to npm when that PR is merged (`bun run release`).
+2. Publish packages to npm when that PR is merged (`bun run release`), authenticated through npm Trusted Publishing (OIDC) — no npm token is used.
 
 Agents never trigger or simulate this workflow.
 
