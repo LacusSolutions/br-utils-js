@@ -1,6 +1,6 @@
 {
   "name": "@lacussoft/cnpj-gen",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Utility to generate CNPJ (Brazilian Business Tax ID)",
   "license": "MIT",
   "author": {
