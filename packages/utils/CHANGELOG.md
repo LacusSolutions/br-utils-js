@@ -1,5 +1,11 @@
 # @lacussoft/utils
 
+## 1.0.2
+
+### Patch Changes
+
+- f36cd17: Move npm publishing to the `publish.yml` GitHub Actions workflow.
+
 ## 1.0.1
 
 ### Patch Changes

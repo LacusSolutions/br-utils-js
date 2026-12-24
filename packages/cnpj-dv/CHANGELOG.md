@@ -1,5 +1,13 @@
 # @lacussoft/cnpj-dv
 
+## 1.1.1
+
+### Patch Changes
+
+- f36cd17: Move npm publishing to the `publish.yml` GitHub Actions workflow.
+- Updated dependencies [f36cd17]
+  - @lacussoft/utils@1.0.2
+
 ## 1.1.0
 
 ### Minor Changes
