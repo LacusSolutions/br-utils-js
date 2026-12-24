@@ -13,7 +13,6 @@ env:
   HUSKY: 0
   BUN_VERSION: latest
   NODE_VERSION: 24
-  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # for `npm publish`
   NPM_REGISTRY_URL: https://registry.npmjs.org/
 
 jobs:
