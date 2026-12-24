@@ -31,6 +31,7 @@ Triggered on every push to any branch and on `workflow_dispatch`.
 | Type check | `bun run type-check` |
 | Lint | `bun run lint:ci` |
 | Tests | `bun run test:ci` |
+| Publication dry run | `bun x npm pack --dry-run --workspaces` |
 
 All jobs run in parallel after the build step. A PR must pass all jobs to be mergeable.
 
