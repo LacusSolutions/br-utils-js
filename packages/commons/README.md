@@ -1,3 +1,5 @@
+![br-utils-commons for JavaScript](https://br-utils.vercel.app/img/cover_commons.jpg)
+
 # Lacus Solutions' BR Utils Commons
 
 [![NPM Latest Version](https://img.shields.io/npm/v/@lacussoft/br-utils-commons)](https://npmjs.com/package/@lacussoft/br-utils-commons)
