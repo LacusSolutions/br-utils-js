@@ -66,9 +66,9 @@
     "test:ci": "bun test --only-failures"
   },
   "dependencies": {
+    "@lacussoft/br-utils-commons": "workspace:*",
     "@lacussoft/cpf-fmt": "workspace:*",
     "@lacussoft/cpf-gen": "workspace:*",
-    "@lacussoft/cpf-val": "workspace:*",
-    "@lacussoft/utils": "workspace:*"
+    "@lacussoft/cpf-val": "workspace:*"
   }
 }

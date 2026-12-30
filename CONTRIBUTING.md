@@ -75,23 +75,23 @@ bun run test:ci      # Run tests in CI mode (no coverage)
 bun run build:cnpj       # Build all CNPJ packages
 bun run build:cpf        # Build all CPF packages
 bun run build:br-utils   # Build br-utils package
-bun run build:utils      # Build @lacussoft/utils
+bun run build:commons    # Build @lacussoft/br-utils-commons
 bun run test:cnpj        # Test all CNPJ packages
 bun run test:cpf         # Test all CPF packages
 bun run test:br-utils    # Test br-utils package
-bun run test:utils       # Test @lacussoft/utils
+bun run test:commons      # Test @lacussoft/br-utils-commons
 
 # Type checking by category
 bun run type-check:fmt     # Type check formatter packages
 bun run type-check:gen     # Type check generator packages
 bun run type-check:val     # Type check validator packages
-bun run type-check:utils   # Type check utility packages
+bun run type-check:commons  # Type check commons package
 
 # Linting by category
 bun run lint:fmt     # Lint formatter packages
 bun run lint:gen     # Lint generator packages
 bun run lint:val     # Lint validator packages
-bun run lint:utils   # Lint utility packages
+bun run lint:commons   # Lint commons package
 
 # Release management (Changesets)
 bun run commit      # Interactive commit with scope prompts
@@ -122,7 +122,7 @@ br-utils-js/
 │   ├── rollup/
 │   └── tsconfig.json
 ├── packages/                   # Monorepo packages (npm workspaces)
-│   ├── utils/                  # @lacussoft/utils — shared helpers
+│   ├── commons/                # @lacussoft/br-utils-commons — shared helpers
 │   ├── br-utils/               # br-utils — unified CPF + CNPJ API
 │   ├── cnpj-dv/                # @lacussoft/cnpj-dv
 │   ├── cnpj-fmt/               # @lacussoft/cnpj-fmt
@@ -156,17 +156,17 @@ A package may define its own package-specific guidelines that override root guid
 Packages must follow this dependency flow (reverse edges are forbidden):
 
 ```text
-utils  →  {cpf,cnpj}-dv
-     →  {cpf,cnpj}-{fmt,gen,val}
-     →  {cpf,cnpj}-utils
-     →  br-utils
+commons  →  {cpf,cnpj}-dv
+         →  {cpf,cnpj}-{fmt,gen,val}
+         →  {cpf,cnpj}-utils
+         →  br-utils
 ```
 
 Internal workspace dependencies use `workspace:*` in the consumer's `package.json`. Ask maintainers before adding any **new** npm dependency.
 
 ### Package API overview
 
-- **`@lacussoft/utils`**: Shared helpers (e.g. type guards, string utilities). Used by other packages.
+- **`@lacussoft/br-utils-commons`**: Shared helpers (e.g. type guards, string utilities). Used by other packages.
 - **`@lacussoft/*-dv`**, **`@lacussoft/*-fmt`**, **`@lacussoft/*-gen`**, **`@lacussoft/*-val`**: Single-responsibility packages (digit calculation, format, generate, validate). Each exposes a class and usually a helper (e.g. `cpfFmt`, `CpfFormatter`).
 - **`cpf-utils`** / **`cnpj-utils`**: Wrap the four CPF/CNPJ packages; expose `CpfUtils`/`CnpjUtils` with `format`, `generate`, `isValid` and re-export all underlying exports. Include static demo pages under `demo/`.
 - **`br-utils`**: Single entry point; exposes `BrUtils` with `cpf` and `cnpj` sub-modules (each a `CpfUtils`/`CnpjUtils`-like API) and re-exports from both stacks.
@@ -340,7 +340,7 @@ bun run lint:ci    # Check only (CI)
 
 ### Package Naming
 
-- **Scoped** (single-purpose): `@lacussoft/utils`, `@lacussoft/cpf-fmt`, `@lacussoft/cpf-dv`, `@lacussoft/cpf-gen`, `@lacussoft/cpf-val`, and the same for `cnpj-*`.
+- **Scoped** (single-purpose): `@lacussoft/br-utils-commons`, `@lacussoft/cpf-fmt`, `@lacussoft/cpf-dv`, `@lacussoft/cpf-gen`, `@lacussoft/cpf-val`, and the same for `cnpj-*`.
 - **Unscoped** (unified APIs): `cpf-utils`, `cnpj-utils`, `br-utils`.
 - Commit/PR scopes use the package directory name (e.g. `cpf-fmt`, `br-utils`).
 

@@ -1,4 +1,4 @@
-import * as lacusUtils from '@lacussoft/utils';
+import * as brUtilsCommons from '@lacussoft/br-utils-commons';
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 
 import { CpfGenerator } from '../src/cpf-generator';
@@ -298,7 +298,7 @@ describe('CpfGenerator', () => {
       let randomSequenceSpy: ReturnType<typeof spyOn>;
 
       beforeEach(() => {
-        randomSequenceSpy = spyOn(lacusUtils, 'generateRandomSequence');
+        randomSequenceSpy = spyOn(brUtilsCommons, 'generateRandomSequence');
       });
 
       afterEach(() => {

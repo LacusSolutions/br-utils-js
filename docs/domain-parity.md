@@ -18,7 +18,7 @@ When a change touches CPF packages, determine whether the symmetric CNPJ package
 | `cpf-val` | `cnpj-val` |
 | `cpf-utils` | `cnpj-utils` |
 
-`utils` and `br-utils` are shared/aggregate; no counterpart check needed.
+`commons` and `br-utils` are shared/aggregate; no counterpart check needed.
 
 ## Intentional divergences (not bugs)
 

@@ -9,19 +9,19 @@ Manage dependencies in the br-utils-js monorepo following the rules below.
 - Follow the strict **dependency direction**: upstream packages must not depend on downstream ones:
 
 ```
-utils  →  {cpf,cnpj}-dv
-       →  {cpf,cnpj}-{fmt,gen,val}
-       →  {cpf,cnpj}-utils
-       →  br-utils
+commons  →  {cpf,cnpj}-dv
+         →  {cpf,cnpj}-{fmt,gen,val}
+         →  {cpf,cnpj}-utils
+         →  br-utils
 ```
 
-Reverse edges (e.g. `utils` importing from `cpf-fmt`) are forbidden.
+Reverse edges (e.g. `commons` importing from `cpf-fmt`) are forbidden.
 
 - Do not add package-level build or lint tooling (e.g. `eslint`, `typescript`, `rollup` as direct per-package `devDependencies`). These live at the root and are consumed via root configs.
 
 ### When developer approval is not needed
 
-Using an **already-declared workspace dependency** that appears in a sibling package of the same archetype is safe to replicate without explicit approval (e.g. adding `@lacussoft/utils` to a new `cpf-*` package mirrors every existing `cpf-*` package). Verify the existing declaration before copying.
+Using an **already-declared workspace dependency** that appears in a sibling package of the same archetype is safe to replicate without explicit approval (e.g. adding `@lacussoft/br-utils-commons` to a new `cpf-*` package mirrors every existing `cpf-*` package). Verify the existing declaration before copying.
 
 ## Before changing dependencies
 
@@ -37,7 +37,7 @@ Declare internal deps with `workspace:*`:
 ```json
 {
   "dependencies": {
-    "@lacussoft/utils": "workspace:*"
+    "@lacussoft/br-utils-commons": "workspace:*"
   }
 }
 ```
@@ -54,9 +54,9 @@ This regenerates `bun.lock` and symlinks the workspace package. Do not commit a 
 
 | Package | Allowed upstream deps |
 |---------|----------------------|
-| `utils` | (none: foundation) |
-| `{cpf,cnpj}-dv` | `utils` |
-| `{cpf,cnpj}-{fmt,gen,val}` | `utils`, same-domain `-dv` |
+| `commons` | (none: foundation) |
+| `{cpf,cnpj}-dv` | `commons` |
+| `{cpf,cnpj}-{fmt,gen,val}` | `commons`, same-domain `-dv` |
 | `{cpf,cnpj}-utils` | all same-domain sub-packages |
 | `br-utils` | `cpf-utils`, `cnpj-utils` |
 

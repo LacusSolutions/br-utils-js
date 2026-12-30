@@ -1,4 +1,4 @@
-import * as lacusUtils from '@lacussoft/utils';
+import * as brUtilsCommons from '@lacussoft/br-utils-commons';
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 
 import { CnpjGenerator } from '../src/cnpj-generator';
@@ -45,7 +45,7 @@ describe('CnpjGenerator', () => {
         expect(generator.options.all).toEqual(options.all);
       });
 
-      it('mutations to the instance affect future generate calls', () => {
+      it('mutates the instance and affects future generate calls', () => {
         const options = new CnpjGeneratorOptions({
           format: false,
           type: 'numeric',
@@ -439,7 +439,7 @@ describe('CnpjGenerator', () => {
       let randomSequenceSpy: ReturnType<typeof spyOn>;
 
       beforeEach(() => {
-        randomSequenceSpy = spyOn(lacusUtils, 'generateRandomSequence');
+        randomSequenceSpy = spyOn(brUtilsCommons, 'generateRandomSequence');
       });
 
       afterEach(() => {

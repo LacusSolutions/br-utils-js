@@ -10,7 +10,7 @@ Follow the repeatable implementation architecture when adding or changing source
 | **Val** (validator) | `cpf-val`, `cnpj-val` | Facade function (e.g. `cpfVal`) |
 | **Fmt** (formatter) | `cpf-fmt`, `cnpj-fmt` | Facade function (e.g. `cpfFmt`) |
 | **Gen** (generator) | `cpf-gen`, `cnpj-gen` | Facade function (e.g. `cpfGen`) |
-| **Foundation** | `utils` | None: named exports only |
+| **Foundation** | `commons` | None: named exports only |
 | **Aggregator** | `cpf-utils`, `cnpj-utils`, `br-utils` | Pre-built singleton (e.g. `new CpfUtils()`) |
 
 ## Canonical `src/` layouts
@@ -41,7 +41,7 @@ src/
   index.umd.ts
 ```
 
-### Foundation (`utils`)
+### Foundation (`commons`)
 
 ```
 src/
@@ -168,13 +168,13 @@ Defaults live as `static readonly` class properties. The constructor validates o
 ## Dependency direction
 
 ```
-utils  →  {cpf,cnpj}-dv
-       →  {cpf,cnpj}-{fmt,gen,val}
-       →  {cpf,cnpj}-utils
-       →  br-utils
+commons  →  {cpf,cnpj}-dv
+         →  {cpf,cnpj}-{fmt,gen,val}
+         →  {cpf,cnpj}-utils
+         →  br-utils
 ```
 
-Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps. See [dependencies](dependencies.md) for the full dependency policy.
+Upstream packages must not import downstream ones. `commons` is a leaf with no internal deps. See [dependencies](dependencies.md) for the full dependency policy.
 
 ## Reference packages
 
@@ -184,5 +184,5 @@ Upstream packages must not import downstream ones. `utils` is a leaf with no int
 | Fmt | `cpf-fmt` | `src/cpf-formatter.ts`, `src/cpf-fmt.ts`, `src/index.cjs.ts` |
 | Val | `cpf-val` | `src/cpf-validator.ts`, `src/cpf-val.ts` |
 | Gen | `cpf-gen` | `src/cpf-generator.ts`, `src/cpf-gen.ts` |
-| Foundation | `utils` | `src/describe-type.ts`, `src/escape-html.ts` |
+| Foundation | `commons` | `src/describe-type.ts`, `src/escape-html.ts` |
 | Aggregator | `cpf-utils` | `src/cpf-utils.ts`, `src/index.esm.ts` |

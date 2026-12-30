@@ -33,96 +33,96 @@
     },
     "packages/br-utils": {
       "name": "br-utils",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
-        "@lacussoft/utils": "workspace:*",
+        "@lacussoft/br-utils-commons": "workspace:*",
         "cnpj-utils": "workspace:*",
         "cpf-utils": "workspace:*",
       },
     },
     "packages/cnpj-dv": {
       "name": "@lacussoft/cnpj-dv",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "dependencies": {
-        "@lacussoft/utils": "workspace:*",
+        "@lacussoft/br-utils-commons": "workspace:*",
       },
     },
     "packages/cnpj-fmt": {
       "name": "@lacussoft/cnpj-fmt",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
-        "@lacussoft/utils": "workspace:*",
+        "@lacussoft/br-utils-commons": "workspace:*",
       },
     },
     "packages/cnpj-gen": {
       "name": "@lacussoft/cnpj-gen",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cnpj-dv": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
     },
     "packages/cnpj-utils": {
       "name": "cnpj-utils",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cnpj-fmt": "workspace:*",
         "@lacussoft/cnpj-gen": "workspace:*",
         "@lacussoft/cnpj-val": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
     },
     "packages/cnpj-val": {
       "name": "@lacussoft/cnpj-val",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cnpj-dv": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
+    },
+    "packages/commons": {
+      "name": "@lacussoft/br-utils-commons",
+      "version": "0.0.0",
     },
     "packages/cpf-dv": {
       "name": "@lacussoft/cpf-dv",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "dependencies": {
-        "@lacussoft/utils": "workspace:*",
+        "@lacussoft/br-utils-commons": "workspace:*",
       },
     },
     "packages/cpf-fmt": {
       "name": "@lacussoft/cpf-fmt",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
-        "@lacussoft/utils": "workspace:*",
+        "@lacussoft/br-utils-commons": "workspace:*",
       },
     },
     "packages/cpf-gen": {
       "name": "@lacussoft/cpf-gen",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cpf-dv": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
     },
     "packages/cpf-utils": {
       "name": "cpf-utils",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cpf-fmt": "workspace:*",
         "@lacussoft/cpf-gen": "workspace:*",
         "@lacussoft/cpf-val": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
     },
     "packages/cpf-val": {
       "name": "@lacussoft/cpf-val",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "dependencies": {
+        "@lacussoft/br-utils-commons": "workspace:*",
         "@lacussoft/cpf-dv": "workspace:*",
-        "@lacussoft/utils": "workspace:*",
       },
-    },
-    "packages/utils": {
-      "name": "@lacussoft/utils",
-      "version": "1.0.0",
     },
   },
   "packages": {
@@ -436,6 +436,8 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
+    "@lacussoft/br-utils-commons": ["@lacussoft/br-utils-commons@workspace:packages/commons"],
+
     "@lacussoft/cnpj-dv": ["@lacussoft/cnpj-dv@workspace:packages/cnpj-dv"],
 
     "@lacussoft/cnpj-fmt": ["@lacussoft/cnpj-fmt@workspace:packages/cnpj-fmt"],
@@ -451,8 +453,6 @@
     "@lacussoft/cpf-gen": ["@lacussoft/cpf-gen@workspace:packages/cpf-gen"],
 
     "@lacussoft/cpf-val": ["@lacussoft/cpf-val@workspace:packages/cpf-val"],
-
-    "@lacussoft/utils": ["@lacussoft/utils@workspace:packages/utils"],
 
     "@manypkg/find-root": ["@manypkg/find-root@1.1.0", "", { "dependencies": { "@babel/runtime": "^7.5.5", "@types/node": "^12.7.1", "find-up": "^4.1.0", "fs-extra": "^8.1.0" } }, "sha512-mki5uBvhHzO8kYYix/WRy2WX8S3B5wdVSc9D6KcU5lQNglP2yt58/VfLuAK49glRXChosY8ap2oJ1qgma3GUVA=="],
 

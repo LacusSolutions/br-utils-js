@@ -1,4 +1,4 @@
-import { type Nullable } from '@lacussoft/utils';
+import { type Nullable } from '@lacussoft/br-utils-commons';
 
 import {
   CpfFormatterOptionsForbiddenKeyCharacterException,
