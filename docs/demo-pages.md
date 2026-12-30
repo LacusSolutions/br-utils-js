@@ -1,23 +1,12 @@
----
-id: demo-pages
-title: Demo pages
-scope: packages/cpf-utils/demo/, packages/cnpj-utils/demo/
-triggers:
-  - updating a demo page
-  - adding a new UI section to a demo
-  - keeping CPF and CNPJ demos in sync
-  - updating demo after a public option or default changes
----
+# Demo pages
 
-# demo-pages
-
-Maintain the static HTML demo pages for `cpf-utils` and `cnpj-utils`. All paths are relative to the **js/** project root.
+Maintain the static HTML demo pages for `cpf-utils` and `cnpj-utils`.
 
 ## Repository constraints
 
-- Demo pages are **not published to npm** — `demo/` is excluded from the `"files"` field in each package's `package.json`.
-- Demo pages use **static HTML + vanilla JS** — no build step, no framework, no npm dependencies imported at runtime.
-- External dependencies loaded via CDN (e.g. Materialize CSS, Google Fonts, icon libraries) — do not add new CDN dependencies without developer approval.
+- Demo pages are **not published to npm**: `demo/` is excluded from the `"files"` field in each package's `package.json`.
+- Demo pages use **static HTML + vanilla JS**, with no build step, framework, or npm dependencies imported at runtime.
+- External dependencies loaded via CDN (e.g. Materialize CSS, Google Fonts, icon libraries); do not add new CDN dependencies without developer approval.
 - CPF and CNPJ demo pages should stay in **visual and structural sync** for shared UX patterns (navigation, tab layout, copy button, hotkeys).
 
 ## Demo directory layout
@@ -61,7 +50,7 @@ setupFmtFeatures();
 setupHotkeys();
 ```
 
-Each `setup*` function is defined further down in the file and is responsible for wiring a single UI section (event listeners, DOM manipulation, calling the library). Keep functions isolated — one concern per function.
+Each `setup*` function is defined further down in the file and is responsible for wiring a single UI section (event listeners, DOM manipulation, calling the library). Keep functions isolated, one concern per function.
 
 ## Adding a new UI section
 
@@ -77,11 +66,11 @@ When adding or changing a shared UX pattern (e.g. a new formatter option UI, a c
 1. Apply the change in the `cpf-utils` demo.
 2. Check whether the same pattern applies to `cnpj-utils` (most structural changes do).
 3. If yes, apply the symmetric change to `packages/cnpj-utils/demo/`.
-4. Note any intentional divergences (e.g. CNPJ-only options like `type`, `caseSensitive`) — these do not need to be mirrored, but the HTML structure should remain consistent.
+4. Note any intentional divergences (e.g. CNPJ-only options like `type`, `caseSensitive`). These do not need to be mirrored, but the HTML structure should remain consistent.
 
 ## Changesets
 
-Demo-only changes do **not** require a changeset — the `demo/` directory is not published to npm. If the same task also changes `src/`, include a changeset for those `src/` changes per [`context/changelogs.md`](changelogs.md).
+Demo-only changes do **not** require a changeset because the `demo/` directory is not published to npm. If the same task also changes `src/`, include a changeset for those `src/` changes per [changelogs](changelogs.md).
 
 ## Reference
 

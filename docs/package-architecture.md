@@ -1,18 +1,6 @@
----
-id: package-arch
-title: Package implementation architecture
-scope: packages/*/src/**/*.ts
-triggers:
-  - implementing or changing package source code
-  - adding a new class, facade function, or option
-  - designing or reviewing src/ layout
-  - adding error handling (throwing vs onFail)
-  - changing index entry points
----
+# Package architecture
 
-# package-arch
-
-Follow the repeatable implementation architecture when adding or changing source code in any `packages/*` package. All paths are relative to the **js/** project root.
+Follow the repeatable implementation architecture when adding or changing source code in any `packages/*` package.
 
 ## Package archetypes
 
@@ -22,7 +10,7 @@ Follow the repeatable implementation architecture when adding or changing source
 | **Val** (validator) | `cpf-val`, `cnpj-val` | Facade function (e.g. `cpfVal`) |
 | **Fmt** (formatter) | `cpf-fmt`, `cnpj-fmt` | Facade function (e.g. `cpfFmt`) |
 | **Gen** (generator) | `cpf-gen`, `cnpj-gen` | Facade function (e.g. `cpfGen`) |
-| **Foundation** | `utils` | None — named exports only |
+| **Foundation** | `utils` | None: named exports only |
 | **Aggregator** | `cpf-utils`, `cnpj-utils`, `br-utils` | Pre-built singleton (e.g. `new CpfUtils()`) |
 
 ## Canonical `src/` layouts
@@ -80,8 +68,8 @@ Rationale: the facade provides a stateless one-liner API; the class provides a s
 
 | Error category | Handling |
 |----------------|---------|
-| **Type errors** (wrong JS type passed) | Always `throw` — extends `TypeError` |
-| **Length / business-rule failures** (right type, wrong value) | Call `onFail` callback — extends `Error` |
+| **Type errors** (wrong JS type passed) | Always `throw` (extends `TypeError`) |
+| **Length / business-rule failures** (right type, wrong value) | Call `onFail` callback (extends `Error`) |
 
 The `onFail` callback is configured in the options object and defaults to returning an empty string (for Fmt/Gen) or `false` (for Val). It must never throw by default.
 
@@ -109,7 +97,7 @@ export abstract class {Domain}{Op}Exception extends Error {
 }
 ```
 
-`Object.setPrototypeOf(this, new.target.prototype)` is **required** in every constructor — it fixes the prototype chain when the class is transpiled/bundled. Do not omit it.
+`Object.setPrototypeOf(this, new.target.prototype)` is **required** in every constructor because it fixes the prototype chain when the class is transpiled/bundled. Do not omit it.
 
 ## Index entry points
 
@@ -131,7 +119,7 @@ For DV packages, the default is the class itself (not a facade fn).
 
 ### CJS (`index.cjs.ts`)
 
-DV packages — subclass trick to make the class callable as default:
+DV packages: subclass trick to make the class callable as default:
 
 ```ts
 import * as all from './index.esm';
@@ -143,7 +131,7 @@ class CpfCheckDigits extends rest.CpfCheckDigits {}
 export default Object.assign(CpfCheckDigits, rest);
 ```
 
-Fmt/Val/Gen packages — callable function default with named exports attached:
+Fmt/Val/Gen packages: callable function default with named exports attached:
 
 ```ts
 import * as all from './index.esm';
@@ -186,22 +174,7 @@ utils  →  {cpf,cnpj}-dv
        →  br-utils
 ```
 
-Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps.
-
-## Checklist
-
-- [ ] `src/` layout matches the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator)
-- [ ] Facade function present for Val/Fmt/Gen; class is the default export for DV
-- [ ] Type errors throw; length/business-rule failures call `onFail`
-- [ ] `exceptions.ts` defines abstract base + concrete subclasses, each with `Object.setPrototypeOf`
-- [ ] `index.esm.ts`, `index.cjs.ts`, `index.umd.ts` follow the pattern for this archetype
-- [ ] Options class uses `static readonly` defaults; constructor validates and throws
-- [ ] JSDoc on all exported symbols per [`context/jsdoc.md`](jsdoc.md)
-- [ ] Tests per [`context/unit-tests.md`](unit-tests.md)
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps. See [dependencies](dependencies.md) for the full dependency policy.
 
 ## Reference packages
 

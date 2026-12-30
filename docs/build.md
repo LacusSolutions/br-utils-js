@@ -1,24 +1,12 @@
----
-id: build-config
-title: Build configuration
-scope: build/rollup/, packages/*/rollup.config.mjs, packages/*/tsconfig.json
-triggers:
-  - changing a package's rollup configuration
-  - changing a package's tsconfig.json
-  - adding a new entry point or build output format
-  - modifying the shared build helpers in build/rollup/
-  - investigating build artifacts in dist/
----
+# Build configuration
 
-# build-config
-
-Manage the Rollup and TypeScript build setup for br-utils-js packages. All paths are relative to the **js/** project root.
+Manage the Rollup and TypeScript build setup for br-utils-js packages.
 
 ## Repository constraints
 
 - **Do not duplicate build logic in packages.** Shared logic lives in `build/rollup/`; packages only parameterize it via `makeRollupConfig`.
 - **Do not add package-level TypeScript configs beyond extending the base.** Each package `tsconfig.json` must extend `../../build/tsconfig.json`.
-- `rollup.config.mjs` and `tsconfig.json` **are user-facing** (they shape published output). Changes to these files require a changeset — see [`context/changelogs.md`](changelogs.md).
+- `rollup.config.mjs` and `tsconfig.json` **are user-facing** (they shape published output). Changes to these files require a changeset; see [changelogs](changelogs.md).
 - **Do not emit build artifacts outside `dist/`.** Source must stay in `src/`.
 
 ## Shared build setup (`build/rollup/`)
@@ -53,7 +41,7 @@ export default makeRollupConfig({
 | `esmExports` | no | `'auto'` | `'default'`, `'named'`, or `'auto'` |
 | `umdEntryPoint` | no | `src/index.umd.ts` | Override only if file is named differently |
 
-No existing package overrides the default entry points — do not override them without a clear reason.
+No existing package overrides the default entry points; do not override them without a clear reason.
 
 ### `umdGlobalName` conventions
 
@@ -112,19 +100,6 @@ bun run build:cpf-fmt
 ```
 
 After building, `output.spec.ts` tests validate artifacts in `dist/`. Run `bun run test:<pkg>` after every build to confirm.
-
-## Checklist
-
-- [ ] `rollup.config.mjs` uses `makeRollupConfig` — no custom Rollup config
-- [ ] `bannerTitle`, `creationYear`, `umdGlobalName`, `umdDistFileName` set correctly
-- [ ] `packageMeta` imported with `{ type: 'json' }` assertion
-- [ ] `tsconfig.json` extends `../../build/tsconfig.json`
-- [ ] `dist/` artifacts built and validated via `bun run test:<pkg>`
-- [ ] Changeset added if `rollup.config.mjs` or `tsconfig.json` changed
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
 
 ## Reference
 

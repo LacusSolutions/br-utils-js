@@ -1,18 +1,6 @@
----
-id: public-api
-title: Public API change coordination
-scope: packages/*/src/, packages/*/tests/, packages/*/README.md, .changeset/*.md
-triggers:
-  - adding, removing, or renaming a public export
-  - changing a function or class method signature
-  - adding or changing options or defaults
-  - behavior changes visible to npm consumers
-  - reviewing a PR that modifies the public API
----
+# Public API change coordination
 
-# public-api
-
-This is a meta-checklist harness. When a change touches the public API of any `packages/*` package, use this file as the coordination checklist — it ties together the specialized harnesses that each govern one artifact type. All paths are relative to the **js/** project root.
+When a change touches the public API of any `packages/*` package, use this page as the coordination checklist, which ties together the guides that each govern one artifact type.
 
 ## What counts as a public API change
 
@@ -31,16 +19,16 @@ Changes that are **not** public-API: test files, CI configs, internal-only helpe
 
 For every public API change, work through the following artifacts in order:
 
-| # | Artifact | Harness |
-|---|----------|---------|
-| 1 | Source (`src/`) changes + `exceptions.ts` | [`context/package-arch.md`](package-arch.md) |
-| 2 | JSDoc on all changed/new symbols | [`context/jsdoc.md`](jsdoc.md) |
-| 3 | Behavior unit tests (`*.spec.ts`) | [`context/unit-tests.md`](unit-tests.md) |
-| 4 | Distribution tests (`output.spec.ts`) — UMD global, ESM/CJS exports, `.d.ts` | [`context/unit-tests.md`](unit-tests.md) |
-| 5 | README update (options table, usage example) | [`context/readme-docs.md`](readme-docs.md) |
-| 6 | Changeset entry | [`context/changelogs.md`](changelogs.md) |
-| 7 | Workspace dependency update (if new internal dep) | [`context/dependencies.md`](dependencies.md) |
-| 8 | Domain parity check (if `cpf-*` / `cnpj-*`) | [`context/domain-parity.md`](domain-parity.md) |
+| # | Artifact | Guide |
+|---|----------|-------|
+| 1 | Source (`src/`) changes + `exceptions.ts` | [Package architecture](package-architecture.md) |
+| 2 | JSDoc on all changed/new symbols | [JSDoc](jsdoc.md) |
+| 3 | Behavior unit tests (`*.spec.ts`) | [Unit tests](unit-tests.md) |
+| 4 | Distribution tests (`output.spec.ts`): UMD global, ESM/CJS exports, `.d.ts` | [Unit tests](unit-tests.md) |
+| 5 | README update (options table, usage example) | [README authoring](readme-docs.md) |
+| 6 | Changeset entry | [Changelogs](changelogs.md) |
+| 7 | Workspace dependency update (if new internal dep) | [Dependencies](dependencies.md) |
+| 8 | Domain parity check (if `cpf-*` / `cnpj-*`) | [Domain parity](domain-parity.md) |
 
 ## Decision flow
 
@@ -92,12 +80,12 @@ When changing a sub-package public API, check whether the aggregator that wraps 
 | `cnpj-{fmt,gen,val}` | `cnpj-utils` re-export module + `CnpjUtils` class |
 | `cpf-utils` or `cnpj-utils` | `br-utils` |
 
-If the aggregator re-export does not yet expose the new symbol, add it to the appropriate re-export module (see [`context/aggregator-package.md`](aggregator-package.md)).
+If the aggregator re-export does not yet expose the new symbol, add it to the appropriate re-export module (see [aggregator packages](aggregator-packages.md)).
 
 ## Checklist
 
-- [ ] All `src/` changes implemented per [`context/package-arch.md`](package-arch.md)
-- [ ] JSDoc updated on all changed symbols per [`context/jsdoc.md`](jsdoc.md)
+- [ ] All `src/` changes implemented per [package architecture](package-architecture.md)
+- [ ] JSDoc updated on all changed symbols per [JSDoc](jsdoc.md)
 - [ ] Behavior tests added or updated in `tests/*.spec.ts`
 - [ ] `output.spec.ts` updated if export surface changed
 - [ ] README updated if option, default, or public behavior changed
@@ -105,7 +93,3 @@ If the aggregator re-export does not yet expose the new symbol, add it to the ap
 - [ ] Workspace deps updated if new internal dep added
 - [ ] Domain parity check done if change is in `cpf-*` or `cnpj-*`
 - [ ] Aggregator packages updated if new symbol needs to be re-exported
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).

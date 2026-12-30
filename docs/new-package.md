@@ -1,21 +1,11 @@
----
-id: new-package
-title: Scaffold a new workspace package
-scope: packages/
-triggers:
-  - adding a new package to the monorepo
-  - scaffolding a new cpf-*, cnpj-*, or br-* package
-  - creating a new workspace member
----
+# Scaffolding a new workspace package
 
-# new-package
-
-Step-by-step checklist for adding a new package to the br-utils-js workspace. Adding a package is a rare, high-blast-radius operation. All paths are relative to the **js/** project root.
+Step-by-step guide for adding a new package to the br-utils-js workspace. Adding a package is a rare, high-blast-radius operation.
 
 ## Prerequisites
 
-- **Developer approval is required** before adding any new package or dependency. Stop and confirm before starting. See [`context/dependencies.md`](dependencies.md).
-- Identify the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator) — this determines the `src/` layout and export patterns. See [`context/package-arch.md`](package-arch.md).
+- **Developer approval is required** before adding any new package or dependency. Stop and confirm before starting. See [dependencies](dependencies.md).
+- Identify the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator), which determines the `src/` layout and export patterns. See [package architecture](package-architecture.md).
 - Identify the canonical sibling package to clone from (table below).
 
 ## Clone-from table
@@ -30,7 +20,7 @@ Step-by-step checklist for adding a new package to the br-utils-js workspace. Ad
 | `br-*` (multi-domain aggregator) | `br-utils` |
 | Foundation utility | `utils` |
 
-## Step 1 — Create the package directory
+## Step 1: Create the package directory
 
 ```bash
 mkdir -p packages/<pkg>/src packages/<pkg>/tests
@@ -46,13 +36,13 @@ packages/<pkg>/
     index.umd.ts
     (domain source files per archetype)
   tests/
-    (test files per unit-tests harness)
+    (test files per the unit-tests guide)
   rollup.config.mjs
   tsconfig.json
   package.json
 ```
 
-## Step 2 — `package.json`
+## Step 2: `package.json`
 
 Copy from the sibling package of the same archetype and update all package-specific fields:
 
@@ -92,9 +82,9 @@ Copy from the sibling package of the same archetype and update all package-speci
 }
 ```
 
-Set `"version": "0.0.0"` — Changesets will manage the version from the first release.
+Set `"version": "0.0.0"`; Changesets will manage the version from the first release.
 
-## Step 3 — `tsconfig.json`
+## Step 3: `tsconfig.json`
 
 ```json
 {
@@ -105,7 +95,7 @@ Set `"version": "0.0.0"` — Changesets will manage the version from the first r
 
 No other overrides unless genuinely required.
 
-## Step 4 — `rollup.config.mjs`
+## Step 4: `rollup.config.mjs`
 
 ```js
 import { makeRollupConfig } from '../../build/rollup/config.mjs';
@@ -120,28 +110,28 @@ export default makeRollupConfig({
 });
 ```
 
-See [`context/build-config.md`](build-config.md) for `umdGlobalName` conventions and parameter details.
+See [build configuration](build.md) for `umdGlobalName` conventions and parameter details.
 
-## Step 5 — Implement `src/`
+## Step 5: Implement `src/`
 
-Follow [`context/package-arch.md`](package-arch.md):
+Follow [package architecture](package-architecture.md):
 
 - Choose the layout for the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator).
 - Implement the facade function (Val/Fmt/Gen) or main class (DV) or re-export modules (Aggregator).
 - Write `exceptions.ts` with abstract base classes + concrete subclasses; include `Object.setPrototypeOf`.
 - Write `types.ts` for all TypeScript types and input shapes.
 - Write `index.esm.ts`, `index.cjs.ts`, `index.umd.ts` per archetype pattern.
-- Add JSDoc per [`context/jsdoc.md`](jsdoc.md).
+- Add JSDoc per [JSDoc conventions](jsdoc.md).
 
-## Step 6 — Add `tests/`
+## Step 6: Add `tests/`
 
-Follow [`context/unit-tests.md`](unit-tests.md):
+Follow [unit tests](unit-tests.md):
 
-- `tests/<pkg>.spec.ts` — behavior tests (happy path, edge cases, error cases)
-- `tests/exceptions.spec.ts` — error class instantiation and prototype chain
-- `tests/output.spec.ts` — ESM/CJS/UMD exports, `.d.ts` presence
+- `tests/<pkg>.spec.ts`: behavior tests (happy path, edge cases, error cases)
+- `tests/exceptions.spec.ts`: error class instantiation and prototype chain
+- `tests/output.spec.ts`: ESM/CJS/UMD exports, `.d.ts` presence
 
-## Step 7 — Wire root scripts
+## Step 7: Wire root scripts
 
 Add filtered scripts to root `package.json` following the existing naming pattern:
 
@@ -157,9 +147,9 @@ Add filtered scripts to root `package.json` following the existing naming patter
 }
 ```
 
-If a domain group (`cpf`, `cnpj`) already has a wildcard script (`build:cpf`), the new package is picked up automatically — only add the individual `build:<pkg>` script.
+If a domain group (`cpf`, `cnpj`) already has a wildcard script (`build:cpf`), the new package is picked up automatically, so only add the individual `build:<pkg>` script.
 
-## Step 8 — Declare workspace dependencies
+## Step 8: Declare workspace dependencies
 
 If the package depends on other internal packages, declare them with `workspace:*`:
 
@@ -178,12 +168,12 @@ Then run from the project root:
 bun install
 ```
 
-See [`context/dependencies.md`](dependencies.md) for direction rules (e.g. `utils` must not depend on `cpf-fmt`).
+See [dependencies](dependencies.md) for direction rules (e.g. `utils` must not depend on `cpf-fmt`).
 
-## Step 9 — README and initial changeset
+## Step 9: README and initial changeset
 
-- Write `README.md` and `README.pt.md` per [`context/readme-docs.md`](readme-docs.md).
-- If the package ships user-facing code from the first commit, create a changeset per [`context/changelogs.md`](changelogs.md).
+- Write `README.md` and `README.pt.md` per [README authoring](readme-docs.md).
+- If the package ships user-facing code from the first commit, create a changeset per [changelogs](changelogs.md).
 
 ## Final checklist
 
@@ -191,8 +181,8 @@ See [`context/dependencies.md`](dependencies.md) for direction rules (e.g. `util
 - [ ] `package.json`: `@lacussoft/<pkg>` name, `exports` map, `files`, all scripts
 - [ ] `tsconfig.json` extends `../../build/tsconfig.json`; `include: ["src/"]`
 - [ ] `rollup.config.mjs` uses `makeRollupConfig` with required params
-- [ ] `src/` implemented per `package-arch.md`
-- [ ] `tests/` implemented per `unit-tests.md`
+- [ ] `src/` implemented per [package architecture](package-architecture.md)
+- [ ] `tests/` implemented per [unit tests](unit-tests.md)
 - [ ] Root `package.json` scripts added
 - [ ] Workspace deps declared; `bun install` run
 - [ ] `bun run build` succeeds
@@ -201,7 +191,3 @@ See [`context/dependencies.md`](dependencies.md) for direction rules (e.g. `util
 - [ ] `bun run type-check:<pkg>` passes
 - [ ] `README.md` and `README.pt.md` written
 - [ ] Changeset added if shipping user-facing code
-
-## Package-level overrides
-
-Before applying this harness, check whether a package-level `AGENTS.md` or `context/` directory was created for this package. If so, follow it over this file for any conflicting instructions (see [`context/README.md`](README.md#instruction-precedence)).

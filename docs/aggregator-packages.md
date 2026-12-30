@@ -1,23 +1,12 @@
----
-id: aggregator-package
-title: Aggregator package implementation
-scope: packages/cpf-utils/src/, packages/cnpj-utils/src/, packages/br-utils/src/
-triggers:
-  - implementing or changing an aggregator package
-  - adding a new sub-package re-export to cpf-utils, cnpj-utils, or br-utils
-  - changing the CpfUtils, CnpjUtils, or BrUtils class API
-  - reviewing aggregator src/ structure
----
+# Aggregator packages
 
-# aggregator-package
-
-Implement and maintain the three aggregator packages (`cpf-utils`, `cnpj-utils`, `br-utils`) that bundle sub-packages into a unified API. All paths are relative to the **js/** project root.
+The three aggregator packages (`cpf-utils`, `cnpj-utils`, `br-utils`) bundle sub-packages into a unified API.
 
 ## Repository constraints
 
-- Aggregator packages are **thin wrappers** — they re-export from sub-packages and add no new business logic.
+- Aggregator packages are **thin wrappers**: they re-export from sub-packages and add no new business logic.
 - Aggregator packages depend on sub-packages via `workspace:*`; sub-packages must not depend on aggregators.
-- Tests in aggregator packages import via **workspace package names** (e.g. `@lacussoft/cpf-fmt`), not relative paths — or via the Rollup alias configured in the test setup.
+- Tests in aggregator packages import via **workspace package names** (e.g. `@lacussoft/cpf-fmt`), not relative paths, or via the Rollup alias configured in the test setup.
 - The ESM default export is a **pre-built singleton** (`new CpfUtils()`), not the class itself.
 
 ## `src/` layout
@@ -100,7 +89,7 @@ Cross-package error types must be pulled in via `@typedef` so IDEs can resolve t
  */
 ```
 
-Place the block at the top of the file, after imports. Separate each `@typedef` with a blank line (two newlines within the comment block), matching the existing pattern. See [`context/jsdoc.md`](jsdoc.md) for the full `@typedef` convention.
+Place the block at the top of the file, after imports. Separate each `@typedef` with a blank line (two newlines within the comment block), matching the existing pattern. See [JSDoc conventions](jsdoc.md) for the full `@typedef` convention.
 
 ## Index entry points
 
@@ -140,7 +129,7 @@ export default cpfUtils;
 
 Same structure as CJS. The `umdGlobalName` in `rollup.config.mjs` exposes the singleton as a global (e.g. `cpfUtils`, `cnpjUtils`, `brUtils`).
 
-## `types.ts` — settings input type
+## `types.ts`: settings input type
 
 ```ts
 export type CpfUtilsSettingsInput = {
@@ -161,22 +150,7 @@ import cpfUtils from '@lacussoft/cpf-utils';
 import { CpfFormatter } from '@lacussoft/cpf-fmt';
 ```
 
-Or via the Rollup alias (check `rollup.config.mjs` for the alias map if tests fail to resolve). Follow [`context/unit-tests.md`](unit-tests.md) for test structure.
-
-## Checklist
-
-- [ ] `src/` contains one re-export module per sub-package + `{domain}-utils.ts` + `types.ts` + three index files
-- [ ] Re-export modules use workspace npm package names (`@lacussoft/<pkg>`), not relative paths
-- [ ] Aggregator class constructor accepts instances **or** options objects for each sub-package
-- [ ] `@typedef` imports cover all cross-package error types
-- [ ] ESM default is a singleton; CJS/UMD attaches named exports to it
-- [ ] `types.ts` defines the settings input type
-- [ ] JSDoc per [`context/jsdoc.md`](jsdoc.md)
-- [ ] Tests import via workspace name; behavior and output tests per [`context/unit-tests.md`](unit-tests.md)
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Or via the Rollup alias (check `rollup.config.mjs` for the alias map if tests fail to resolve). Follow [unit tests](unit-tests.md) for test structure.
 
 ## Reference
 

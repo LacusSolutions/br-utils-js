@@ -1,26 +1,12 @@
----
-id: dependencies
-title: Dependency policy
-scope: package.json, packages/*/package.json, bun.lock
-triggers:
-  - adding a new npm dependency
-  - adding a devDependency or peerDependency
-  - declaring a workspace dependency between packages
-  - changing dependency versions
-  - asking whether a dependency is allowed
----
+# Dependency policy
 
-# dependencies
+Manage dependencies in the br-utils-js monorepo following the rules below.
 
-Manage dependencies in the br-utils-js monorepo following the rules below. All paths are relative to the **js/** project root.
+## Hard rules
 
-## Repository constraints
-
-### Hard rules
-
-- **Always ask the developer** before adding any new dependency (root or package) — npm package, `devDependency`, or `peerDependency`. Do not assume approval is implied by any task description.
+- **Always ask the developer** before adding any new dependency (root or package): an npm package, `devDependency`, or `peerDependency`. Do not assume approval is implied by any task description.
 - Internal monorepo deps must be declared with **`workspace:*`** in the consumer's `package.json`. Run `bun install` after any addition or change to update `bun.lock`.
-- Follow the strict **dependency direction** — upstream packages must not depend on downstream ones:
+- Follow the strict **dependency direction**: upstream packages must not depend on downstream ones:
 
 ```
 utils  →  {cpf,cnpj}-dv
@@ -33,7 +19,7 @@ Reverse edges (e.g. `utils` importing from `cpf-fmt`) are forbidden.
 
 - Do not add package-level build or lint tooling (e.g. `eslint`, `typescript`, `rollup` as direct per-package `devDependencies`). These live at the root and are consumed via root configs.
 
-### When developer approval is NOT needed
+### When developer approval is not needed
 
 Using an **already-declared workspace dependency** that appears in a sibling package of the same archetype is safe to replicate without explicit approval (e.g. adding `@lacussoft/utils` to a new `cpf-*` package mirrors every existing `cpf-*` package). Verify the existing declaration before copying.
 
@@ -42,7 +28,7 @@ Using an **already-declared workspace dependency** that appears in a sibling pac
 1. Check `packages/<pkg>/package.json` `"dependencies"` and `"peerDependencies"` fields.
 2. Check `package.json` root `"devDependencies"` to confirm the tool is not already available.
 3. Identify downstream packages that will be affected by a new internal dep (add `bun install` to the task checklist).
-4. If approval is needed, stop and ask — do not speculatively add the dependency.
+4. If approval is needed, stop and ask; do not speculatively add the dependency.
 
 ## Internal workspace dependencies
 
@@ -68,7 +54,7 @@ This regenerates `bun.lock` and symlinks the workspace package. Do not commit a 
 
 | Package | Allowed upstream deps |
 |---------|----------------------|
-| `utils` | (none — foundation) |
+| `utils` | (none: foundation) |
 | `{cpf,cnpj}-dv` | `utils` |
 | `{cpf,cnpj}-{fmt,gen,val}` | `utils`, same-domain `-dv` |
 | `{cpf,cnpj}-utils` | all same-domain sub-packages |
@@ -76,11 +62,7 @@ This regenerates `bun.lock` and symlinks the workspace package. Do not commit a 
 
 ## Changesets
 
-Adding or bumping a runtime `dependency` or `peerDependency` in `packages/<pkg>/package.json` is user-facing and requires a changeset (see [`context/changelogs.md`](changelogs.md)). Adding `devDependencies` only does not require a changeset.
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Adding or bumping a runtime `dependency` or `peerDependency` in `packages/<pkg>/package.json` is user-facing and requires a changeset (see [changelogs](changelogs.md)). Adding `devDependencies` only does not require a changeset.
 
 ## Reference
 

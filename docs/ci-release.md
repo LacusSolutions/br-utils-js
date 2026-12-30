@@ -1,24 +1,13 @@
----
-id: ci-release
-title: CI and release awareness
-scope: .github/workflows/
-triggers:
-  - editing CI or release workflow files
-  - understanding the build and test pipeline
-  - verifying local changes before claiming done
-  - investigating a CI failure
----
+# CI and release
 
-# ci-release
-
-This harness documents CI and release workflows for awareness. Agents do **not** run releases. All paths are relative to the **js/** project root.
+This page documents the CI and release workflows for awareness. Releases are maintainer/CI-owned.
 
 ## Repository constraints
 
 - **Do not run** `bun run release`, `bun run changeset version`, `bun run changeset publish`, or `npm publish`. Only the developer (via the release workflow) does that.
 - CI workflow edits must stay within `.github/workflows/`.
 - Do not add secrets, tokens, or credentials to workflow files.
-- Before claiming any implementation task is done, validate locally with the commands in the "Local validation" section below.
+- Before opening a pull request, validate locally with the commands in the "Local validation" section below.
 
 ## CI workflow (`.github/workflows/ci.yml`)
 
@@ -40,13 +29,11 @@ All jobs run in parallel after the build step. A PR must pass all jobs to be mer
 Triggered on push to `main` only. Runs the same build/check/test sequence, then uses the [Changesets action](https://github.com/changesets/action) to:
 
 1. Open a "New Packages Release" PR if pending changesets exist (`bun run version`).
-2. Publish packages to npm when that PR is merged (`bun run release`), authenticated through npm Trusted Publishing (OIDC) — no npm token is used.
-
-Agents never trigger or simulate this workflow.
+2. Publish packages to npm when that PR is merged (`bun run release`), authenticated through npm Trusted Publishing (OIDC), so no npm token is used.
 
 ## Local validation commands
 
-Run these from the project root before declaring any implementation task complete:
+Run these from the project root before opening a PR:
 
 ```bash
 # Full pipeline (mirrors CI exactly)
@@ -74,4 +61,4 @@ Workflow file changes are dev-only and do **not** require a changeset.
 | CI workflow | `.github/workflows/ci.yml` |
 | Release workflow | `.github/workflows/publish.yml` |
 | Changesets config | `.changeset/config.json` |
-| Changelog harness | [`context/changelogs.md`](changelogs.md) |
+| Changelog workflow | [changelogs](changelogs.md) |

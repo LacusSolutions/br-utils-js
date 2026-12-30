@@ -1,21 +1,10 @@
----
-id: jsdoc
-title: JSDoc conventions
-scope: packages/*/src/**/*.ts
-triggers:
-  - adding or updating JSDoc comments
-  - documenting a new class, function, or type
-  - reviewing JSDoc on a changed API
-  - adding @throws, @param, or @returns annotations
----
+# JSDoc conventions
 
-# jsdoc
-
-Write and maintain JSDoc for all exported and internal API symbols across br-utils-js packages. All paths are relative to the **js/** project root.
+Write and maintain JSDoc for all exported and internal API symbols across br-utils-js packages.
 
 ## Repository constraints
 
-- **All public and internal symbols get JSDoc** — exported classes, functions, types, constants, abstract bases, and non-obvious private members.
+- **All public and internal symbols get JSDoc**: exported classes, functions, types, constants, abstract bases, and non-obvious private members.
 - Do **not** use JSDoc to narrate implementation steps or restate what the code obviously does. Document intent, constraints, and behavior the code cannot express.
 - Tone: concise and user-facing, as if writing npm package documentation.
 
@@ -93,7 +82,7 @@ static readonly DEFAULT_HIDDEN = false;
 
 ## Cross-file `@typedef` imports (aggregators)
 
-Aggregator classes (`CpfUtils`, `CnpjUtils`, `BrUtils`) re-export symbols from sub-packages. TypeScript cannot always inline cross-package error types in IDE tooltips — use `@typedef` to pull them into the aggregator's JSDoc scope:
+Aggregator classes (`CpfUtils`, `CnpjUtils`, `BrUtils`) re-export symbols from sub-packages. TypeScript cannot always inline cross-package error types in IDE tooltips, so use `@typedef` to pull them into the aggregator's JSDoc scope:
 
 ```ts
 /**
@@ -136,10 +125,6 @@ Place the `@typedef` block at the top of the file, after imports. Each `@typedef
 - [ ] Aggregator classes have `@typedef` imports for cross-package errors
 - [ ] Constants and static defaults have inline doc lines
 - [ ] No narration of obvious code
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
 
 ## Reference
 

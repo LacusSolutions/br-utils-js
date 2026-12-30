@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to this initiative! This document provides guidelines and information for contributors.
 
-For task-specific, in-depth conventions (tests, changesets, public API changes, READMEs, build config, and more), see [`context/`](context/README.md) and [`AGENTS.md`](AGENTS.md). Those files are the source of truth for detailed workflows; this guide summarizes what every contributor should know.
+For in-depth contributor guides (tests, changesets, public API changes, READMEs, build config, and more), see [`docs/`](docs/). Those guides cover detailed workflows; this guide summarizes what every contributor should know.
 
 ## Table of Contents
 
@@ -41,8 +41,8 @@ Before contributing, please:
 ### Prerequisites
 
 - **Node.js** (v20.17 or higher)
-- **Bun** (v1.0 or higher) — for testing, building, and package management
-- **Git** — for version control
+- **Bun** (v1.0 or higher) for testing, building, and package management
+- **Git** for version control
 
 The project is managed by **Bun**. Prefer Bun over Node for scripts and over package managers like `npm`, `pnpm`, and `yarn`.
 
@@ -114,7 +114,7 @@ bun run release     # Publish packages to npm (maintainers)
 
 ```text
 br-utils-js/
-├── context/                    # Task-specific contributor/agent harnesses
+├── docs/                       # Contributor guides (tests, builds, changelogs, …)
 ├── .changeset/                 # Changeset entries for releases
 ├── .github/workflows/          # CI (type-check, lint, test, publish-mock)
 ├── .husky/                     # Git hooks (pre-commit, commit-msg)
@@ -134,7 +134,6 @@ br-utils-js/
 │   ├── cpf-gen/                # @lacussoft/cpf-gen
 │   ├── cpf-val/                # @lacussoft/cpf-val
 │   └── cpf-utils/              # cpf-utils (unscoped)
-├── AGENTS.md                   # Agent and contributor baseline rules
 ├── bun.lock
 ├── bunfig.toml
 ├── commitlint.config.mjs       # Commit scopes from workspace package names
@@ -148,9 +147,9 @@ Each package follows a consistent layout:
 - **Source** lives under `src/`; **built artifacts** go to `dist/`.
 - Each package has its own `rollup.config.mjs` (using shared `makeRollupConfig` from `build/rollup/`).
 - Tests live in `tests/` and use the `.spec.ts` extension.
-- Do **not** add package-level ESLint, Prettier, or other dev-tool config files — use root configs.
+- Do **not** add package-level ESLint, Prettier, or other dev-tool config files; use root configs.
 
-A package may define its own `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/` for package-specific rules that override root guidance.
+A package may define its own package-specific guidelines that override root guidance.
 
 ### Package dependency direction
 
@@ -174,7 +173,7 @@ Internal workspace dependencies use `workspace:*` in the consumer's `package.jso
 
 ### CPF ↔ CNPJ parity
 
-When changing a `cpf-*` package, check whether the symmetric `cnpj-*` counterpart needs the same change (and vice versa). Some divergences are intentional — for example, CNPJ supports alphanumeric input while CPF is digits-only. See [`context/domain-parity.md`](context/domain-parity.md) for the full pairing table and documented divergences.
+When changing a `cpf-*` package, check whether the symmetric `cnpj-*` counterpart needs the same change (and vice versa). Some divergences are intentional; for example, CNPJ supports alphanumeric input while CPF is digits-only. See [`docs/domain-parity.md`](docs/domain-parity.md) for the full pairing table and documented divergences.
 
 ## Contributing Guidelines
 
@@ -213,7 +212,7 @@ git checkout -b fix/issue-description
 - Add tests for new functionality
 - Update JSDoc on changed symbols
 - Update documentation (README, demo pages) when behavior or options change
-- For detailed implementation guidance, see [`context/package-arch.md`](context/package-arch.md)
+- For detailed implementation guidance, see [`docs/package-architecture.md`](docs/package-architecture.md)
 
 ### 3. Test Your Changes
 
@@ -261,25 +260,25 @@ Then create a pull request on GitHub.
 
 ## Testing
 
-See [`context/unit-tests.md`](context/unit-tests.md) for the full testing harness (file roles, Better Specs style, error patterns, and checklists).
+See [`docs/unit-tests.md`](docs/unit-tests.md) for the full testing guide (file roles, Better Specs style, error patterns, and checklists).
 
 ### Test Structure
 
 - Tests are located in the `tests/` directory within each package (never under `src/`)
 - Test files use the `.spec.ts` extension (e.g. `cpf-fmt.spec.ts`, `exceptions.spec.ts`)
 - Tests mirror the `src/` structure where appropriate
-- Use Bun's built-in test runner (`bun:test`) — do not add Jest, Vitest, or other frameworks
+- Use Bun's built-in test runner (`bun:test`); do not add Jest, Vitest, or other frameworks
 - Unit tests import from `../src/<file>`; distribution tests in `output.spec.ts` assert built `dist/` artifacts
 
 ### Test file roles
 
 | File pattern | Purpose |
 |--------------|---------|
-| `<module>.spec.ts` | Primary class or function — constructor, methods, edge cases |
-| `<pkg-short-name>.spec.ts` | Convenience helper (e.g. `cpfFmt`) — often uses `spyOn` for delegation |
-| `<resource>-options.spec.ts` | Options class — defaults, validation, invalid inputs |
-| `exceptions.spec.ts` | Error classes — inheritance, properties, messages |
-| `output.spec.ts` | Built artifacts — UMD globals, CJS/ESM exports, declaration files |
+| `<module>.spec.ts` | Primary class or function: constructor, methods, edge cases |
+| `<pkg-short-name>.spec.ts` | Convenience helper (e.g. `cpfFmt`): often uses `spyOn` for delegation |
+| `<resource>-options.spec.ts` | Options class: defaults, validation, invalid inputs |
+| `exceptions.spec.ts` | Error classes: inheritance, properties, messages |
+| `output.spec.ts` | Built artifacts: UMD globals, CJS/ESM exports, declaration files |
 
 Update `output.spec.ts` whenever the **public export surface** changes.
 
@@ -347,26 +346,26 @@ bun run lint:ci    # Check only (CI)
 
 ### JSDoc
 
-All public symbols need JSDoc — classes, methods, options, errors, and constants. See [`context/jsdoc.md`](context/jsdoc.md) for conventions (`@throws`, `@typedef` imports, tone).
+All public symbols need JSDoc: classes, methods, options, errors, and constants. See [`docs/jsdoc.md`](docs/jsdoc.md) for conventions (`@throws`, `@typedef` imports, tone).
 
 ## Public API Changes
 
-When a change affects anything npm consumers would observe (exports, signatures, options, defaults, thrown errors, or `package.json` exports map), work through the coordinated checklist in [`context/public-api.md`](context/public-api.md):
+When a change affects anything npm consumers would observe (exports, signatures, options, defaults, thrown errors, or `package.json` exports map), work through the coordinated checklist in [`docs/public-api.md`](docs/public-api.md):
 
-1. Source changes (`src/`) — [package-arch](context/package-arch.md)
-2. JSDoc on changed symbols — [jsdoc](context/jsdoc.md)
-3. Behavior unit tests — [unit-tests](context/unit-tests.md)
-4. Distribution tests (`output.spec.ts`) — [unit-tests](context/unit-tests.md)
-5. README update — [readme-docs](context/readme-docs.md)
-6. Changeset entry — [changelogs](context/changelogs.md)
-7. Workspace dependency update (if needed) — [dependencies](context/dependencies.md)
-8. Domain parity check (if `cpf-*` / `cnpj-*`) — [domain-parity](context/domain-parity.md)
+1. Source changes (`src/`): [package architecture](docs/package-architecture.md)
+2. JSDoc on changed symbols: [jsdoc](docs/jsdoc.md)
+3. Behavior unit tests: [unit tests](docs/unit-tests.md)
+4. Distribution tests (`output.spec.ts`): [unit tests](docs/unit-tests.md)
+5. README update: [README authoring](docs/readme-docs.md)
+6. Changeset entry: [changelogs](docs/changelogs.md)
+7. Workspace dependency update (if needed): [dependencies](docs/dependencies.md)
+8. Domain parity check (if `cpf-*` / `cnpj-*`): [domain parity](docs/domain-parity.md)
 
 Discuss breaking changes with maintainers before implementing.
 
 ## Changesets and Changelogs
 
-User-facing changes require a **changeset** — a short markdown file in `.changeset/` that describes the change and SemVer bump level.
+User-facing changes require a **changeset**: a short markdown file in `.changeset/` that describes the change and SemVer bump level.
 
 ```bash
 bun run changelog
@@ -374,11 +373,11 @@ bun run changelog
 
 **Important:**
 
-- Do **not** edit `packages/*/CHANGELOG.md` manually — Changesets updates them during release.
+- Do **not** edit `packages/*/CHANGELOG.md` manually; Changesets updates them during release.
 - Do **not** edit `package.json` `"version"` fields.
 - Test-only, CI, and dev-tooling changes do **not** need a changeset.
 
-See [`context/changelogs.md`](context/changelogs.md) for bump levels (patch/minor/major), user-facing vs dev-only classification, and format rules.
+See [`docs/changelogs.md`](docs/changelogs.md) for bump levels (patch/minor/major), user-facing vs dev-only classification, and format rules.
 
 ## Pull Request Process
 
@@ -504,7 +503,7 @@ Add any other context or screenshots about the feature request.
 
 - **GitHub Issues**: For bugs and feature requests
 - **GitHub Discussions**: For questions and general discussion
-- **Documentation**: Check package READMEs, [`context/`](context/README.md), and inline JSDoc
+- **Documentation**: Check package READMEs, [`docs/`](docs/), and inline JSDoc
 
 ## Recognition
 

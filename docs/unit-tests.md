@@ -1,20 +1,8 @@
----
-id: unit-tests
-title: Package unit tests
-scope: packages/*/tests/
-triggers:
-  - writing or updating unit tests
-  - adding test coverage for new behavior
-  - fixing failing tests
-  - reviewing test changes
-  - running package tests
----
-
-# unit-tests
+# Package unit tests
 
 Write and maintain unit tests under `packages/<pkg>/tests/` using the established br-utils-js conventions.
 
-## Repository constraints
+## Conventions
 
 ### Runtime and runner
 
@@ -38,21 +26,16 @@ Tests are linted with the package's other sources: `eslint src/ tests/ rollup.co
 
 ### Changesets
 
-Test-only changes are **dev-only** — do not add a changeset for test edits, coverage tooling, or test refactors with no user-facing API change.
-
-### Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Test-only changes are **dev-only**, so do not add a changeset for test edits, coverage tooling, or test refactors with no user-facing API change.
 
 ---
 
 ## Before writing tests
 
-1. Check for `packages/<pkg>/AGENTS.md` and `packages/<pkg>/context/`; apply package-level overrides when present.
-2. Read the source file(s) under test and list public behaviors, options, and error paths.
-3. Skim existing specs in `packages/<pkg>/tests/` — match structure, naming, and assertion style.
-4. Identify the **package archetype** (below); only create or extend the test files that archetype uses.
-5. If the change adds or removes a **public export**, plan updates to `output.spec.ts`.
+1. Read the source file(s) under test and list public behaviors, options, and error paths.
+2. Skim existing specs in `packages/<pkg>/tests/` and match structure, naming, and assertion style.
+3. Identify the **package archetype** (below); only create or extend the test files that archetype uses.
+4. If the change adds or removes a **public export**, plan updates to `output.spec.ts`.
 
 ---
 
@@ -68,15 +51,15 @@ Before applying this harness, check whether the target package defines `packages
 
 ## Test file roles
 
-Use these roles consistently. Not every package has every file — follow siblings in the same archetype.
+Use these roles consistently. Not every package has every file; follow siblings in the same archetype.
 
 | File pattern | Tests |
 |--------------|-------|
-| `<module>.spec.ts` | Primary class or function from `src/<module>.ts` — constructor, methods, edge cases |
-| `<pkg-short-name>.spec.ts` | Convenience helper (e.g. `cpfFmt`, `cnpjVal`) — usually delegates to the main class; often uses `spyOn` |
-| `<resource>-options.spec.ts` | Options class — defaults, validation, setters, invalid inputs |
-| `exceptions.spec.ts` | Error and exception classes — inheritance, properties, message text |
-| `output.spec.ts` | Built artifacts in `dist/` — UMD globals, CJS/ESM exports, declaration files |
+| `<module>.spec.ts` | Primary class or function from `src/<module>.ts`: constructor, methods, edge cases |
+| `<pkg-short-name>.spec.ts` | Convenience helper (e.g. `cpfFmt`, `cnpjVal`): usually delegates to the main class; often uses `spyOn` |
+| `<resource>-options.spec.ts` | Options class: defaults, validation, setters, invalid inputs |
+| `exceptions.spec.ts` | Error and exception classes: inheritance, properties, message text |
+| `output.spec.ts` | Built artifacts in `dist/`: UMD globals, CJS/ESM exports, declaration files |
 
 **`output.spec.ts` specifics:**
 
@@ -114,19 +97,19 @@ describe('MyClass', () => {
 
 ### Rules
 
-- **`describe`** — component or context (class name, method name in backticks, or `when <condition>`).
-- **`it`** — one behavior per example; use clear present-tense phrasing (`returns …`, `throws …`, `sets the … property`).
-- **Nesting** — group by method, input type, or option; avoid flat lists of unrelated examples.
-- **Arrange–act–assert** — set up, call the unit under test, assert; keep each `it` focused.
-- **Parameterized cases** — use `it.each` / `describe.each` for tables of inputs (invalid types, lengths, option values).
-- **Setup** — `beforeEach` / `afterEach` for per-example state; `beforeAll` only for expensive shared setup (e.g. build in `output.spec.ts`).
-- **Spies** — `spyOn` from `bun:test` to verify delegation (helper → class method); always `mockRestore()` in `afterEach`.
+- **`describe`**: component or context (class name, method name in backticks, or `when <condition>`).
+- **`it`**: one behavior per example; use clear present-tense phrasing (`returns …`, `throws …`, `sets the … property`).
+- **Nesting**: group by method, input type, or option; avoid flat lists of unrelated examples.
+- **Arrange-act-assert**: set up, call the unit under test, assert; keep each `it` focused.
+- **Parameterized cases**: use `it.each` / `describe.each` for tables of inputs (invalid types, lengths, option values).
+- **Setup**: `beforeEach` / `afterEach` for per-example state; `beforeAll` only for expensive shared setup (e.g. build in `output.spec.ts`).
+- **Spies**: `spyOn` from `bun:test` to verify delegation (helper → class method); always `mockRestore()` in `afterEach`.
 
 ### Error and exception testing
 
-Two patterns appear in the codebase — use the one that matches the API:
+Two patterns appear in the codebase; use the one that matches the API:
 
-1. **Thrown errors** — wrap in `try/catch`, assert `toBeInstanceOf`, properties, and message; end with `expect.unreachable()` if no throw occurred.
+1. **Thrown errors**: wrap in `try/catch`, assert `toBeInstanceOf`, properties, and message; end with `expect.unreachable()` if no throw occurred.
 
 ```ts
 try {
@@ -138,7 +121,7 @@ try {
 }
 ```
 
-2. **`onFail` callback** — pass a spy/callback in options and assert the exception inside the callback (common for length/validation failures that do not throw by default).
+2. **`onFail` callback**: pass a spy/callback in options and assert the exception inside the callback (common for length/validation failures that do not throw by default).
 
 ### Assertions
 
@@ -150,7 +133,7 @@ try {
 
 ## Running tests
 
-From the **js/** repository root:
+From the repository root:
 
 | Goal | Command |
 |------|---------|
@@ -170,11 +153,11 @@ CI runs `bun run build` then `bun run test:ci`. Run the same sequence locally wh
 
 ---
 
-## Checklist for agents
+## Checklist
 
 When implementing or reviewing test changes:
 
-- [ ] New behavior has at least one focused `it` in the appropriate `*.spec.ts` (not only in unrelated files).
+- [ ] New behavior has at least one focused `it` in the appropriate `*.spec.ts`; tests in unrelated files do not count.
 - [ ] Error paths and invalid inputs are covered (types, lengths, option validation).
 - [ ] Helper-function specs use `spyOn` when testing delegation to a class.
 - [ ] Public API changes are reflected in `output.spec.ts` (exports, globals, declarations).

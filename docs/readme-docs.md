@@ -1,16 +1,4 @@
----
-id: readme-js
-title: Package README authoring
-scope: packages/*/README.md, packages/*/README.pt.md, packages/br-utils/README.md (root sync)
-triggers:
-  - creating or updating a package README
-  - rewriting or reviewing README.md or README.pt.md
-  - editing repository-root README.md or README.pt.md (via packages/br-utils/)
-  - npm or package documentation
-  - translating README to Portuguese (README.pt.md)
----
-
-# readme-js
+# Package README authoring
 
 Author and maintain `README.md` files under `packages/<pkg>/` following the established br-utils-js conventions.
 
@@ -26,20 +14,15 @@ English `README.md` is the source of truth for structure and content. Any change
 
 ### Changelog links
 
-Package `CHANGELOG.md` files are managed by **Changesets** — do not edit them manually. READMEs link to the changelog in the footer only.
-
-### Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Package `CHANGELOG.md` files are managed by **Changesets**; do not edit them manually. READMEs link to the changelog in the footer only.
 
 ## Before writing
 
-1. Check for `packages/<pkg>/AGENTS.md` and `packages/<pkg>/context/`; apply package-level overrides when present.
-2. Read `packages/<pkg>/package.json` for the npm name, description, and exports.
-3. Read `src/index.ts` (or equivalent) to list public exports accurately.
-4. Skim tests in `tests/` for realistic examples and edge cases.
-5. Identify the **package archetype** (see below) — section depth depends on it.
-6. Check sibling packages for the same domain (e.g. `cpf-fmt` when documenting `cpf-utils`).
+1. Read `packages/<pkg>/package.json` for the npm name, description, and exports.
+2. Read `src/index.ts` (or equivalent) to list public exports accurately.
+3. Skim tests in `tests/` for realistic examples and edge cases.
+4. Identify the **package archetype** (see below); section depth depends on it.
+5. Check sibling packages for the same domain (e.g. `cpf-fmt` when documenting `cpf-utils`).
 
 ## Package archetypes
 
@@ -51,8 +34,8 @@ Before applying this harness, check whether the target package defines `packages
 
 Special sections (only when relevant):
 
-- **`## Calculation algorithm`** — low-level DV packages (`cpf-dv`, `cnpj-dv`).
-- **Announcement blockquote** — major features (e.g. alphanumeric CNPJ) on `br-utils`, `cnpj-utils`, and related packages.
+- **`## Calculation algorithm`**: low-level DV packages (`cpf-dv`, `cnpj-dv`).
+- **Announcement blockquote**: major features (e.g. alphanumeric CNPJ) on `br-utils`, `cnpj-utils`, and related packages.
 
 ---
 
@@ -129,7 +112,7 @@ Pattern:
 
 > A JavaScript/TypeScript **{noun}** to **{primary action}** **{subject}** ({expanded name})**.**
 
-- Aggregators add: "It wraps [`sub-pkg`](npm link), … in a single API."
+- Aggregators add: "It wraps [`sub-pkg`](https://www.npmjs.com/package/<sub-pkg>), … in a single API."
 - Use domain expansions: CPF (Brazilian Individual's Taxpayer ID), CNPJ (Brazilian Business Tax ID / employer ID).
 
 ---
@@ -158,10 +141,10 @@ Bulleted list; each item:
 
 Standard features to include when applicable:
 
-- **Flexible input** / **Format agnostic** — string or string[] input, strips non-numeric chars
+- **Flexible input** / **Format agnostic**: string or string[] input, strips non-numeric chars
 - **TypeScript support**: Full type definitions and strict-mode compatible
-- **Minimal dependencies** / **Zero dependencies** — name internal `@lacussoft/*` deps explicitly
-- **Error handling** — summarize throw vs return-false behavior
+- **Minimal dependencies** / **Zero dependencies**: name internal `@lacussoft/*` deps explicitly
+- **Error handling**: summarize throw vs return-false behavior
 - Aggregator-only: **Unified API**, **Reusable instance**, **Full re-exports**
 
 Order: domain-specific features first, then TypeScript, dependencies, error handling.
@@ -190,9 +173,9 @@ $ bun add <npm-name>
 
 Four sub-parts in order:
 
-1. **Import examples** — ESM first, then CommonJS. Aggregators also show named exports for tree-shaking.
-2. **`Basic usage:`** heading — inline comments showing real inputs/outputs.
-3. **UMD/CDN** — legacy browser snippet with jsDelivr `@latest` dist path.
+1. **Import examples**: ESM first, then CommonJS. Aggregators also show named exports for tree-shaking.
+2. **`Basic usage:`** heading: inline comments showing real inputs/outputs.
+3. **UMD/CDN**: legacy browser snippet with jsDelivr `@latest` dist path.
 
 ### Import pattern (single-purpose)
 
@@ -222,7 +205,7 @@ const cpfUtils = require('cpf-utils')
 - Use realistic domain values (not `foo`/`bar`).
 - Non-deterministic outputs: `// e.g. '478.442.410-55'`
 - Deterministic outputs: no prefix comment
-- Show 2–4 option variants when options exist
+- Show 2-4 option variants when options exist
 
 ### UMD snippet
 
@@ -262,10 +245,10 @@ Follow with an "Example with all options" code block when ≥4 options exist.
 
 Document both, in this order:
 
-1. **`### \`helperFn\` (helper function)`** — one paragraph: what it returns, throw vs callback behavior, note it wraps the class internally.
+1. **`### \`helperFn\` (helper function)`**: one paragraph: what it returns, throw vs callback behavior, note it wraps the class internally.
    - Parameter bullets: **`- \`param\``** with type and description.
    - **`Throws:`** line when applicable.
-2. **`### \`ClassName\` (class)`** — code example, then bullet list of constructor/methods/properties.
+2. **`### \`ClassName\` (class)`**: code example, then bullet list of constructor/methods/properties.
 
 Class bullets format:
 
@@ -277,9 +260,9 @@ Class bullets format:
 ### Aggregator Usage
 
 1. Inline options tables from wrapped packages (formatter, generator, validator).
-2. **`### \`defaultInstance\` (default instance)`** — list methods with backtick signatures.
-3. **`### \`UtilsClass\` (class)`** — constructor example + getter/setter bullets.
-4. **`### Using the underlying helpers …`** — re-export usage + link to sub-package READMEs.
+2. **`### \`defaultInstance\` (default instance)`**: list methods with backtick signatures.
+3. **`### \`UtilsClass\` (class)`**: constructor example + getter/setter bullets.
+4. **`### Using the underlying helpers …`**: re-export usage + link to sub-package READMEs.
 
 Cross-link sub-packages:
 
@@ -324,8 +307,8 @@ Optional **`### Exports summary`** table for foundation packages.
 
 Heading variants used in the repo (pick one per package, stay consistent within a domain):
 
-- `### Errors & Exceptions` — preferred for val/gen/utils aggregators
-- `### Exceptions` — acceptable for fmt-only packages
+- `### Errors & Exceptions`: preferred for val/gen/utils aggregators
+- `### Exceptions`: acceptable for fmt-only packages
 
 ---
 
@@ -397,7 +380,7 @@ Made with ❤️ by [Lacus Solutions](https://github.com/LacusSolutions)
 | Formatting | Backticks for identifiers, options, types; **`bold`** for export/method names in prose |
 | Code comments | `// ES Modules`, `// Common JS`, `// e.g.` for generated values |
 | Links | GitHub tree paths for repo docs; npmjs.com for package links; jsDelivr for CDN |
-| Accuracy | Document actual exports and defaults from source — never invent APIs |
+| Accuracy | Document actual exports and defaults from source; never invent APIs |
 | Aggregators | Summarize sub-package behavior; defer exhaustive error lists to sub-READMEs |
 | Length | Complete but scannable; prefer tables and bullets over long paragraphs |
 
