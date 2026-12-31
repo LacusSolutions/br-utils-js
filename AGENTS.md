@@ -43,7 +43,7 @@ Prefer changing these only when necessary and in line with existing patterns.
 
 ### Package strategy
 
-Packages are split by domain (e.g. `utils`, `cnpj-*`, `cpf-*`, `br-utils`). Build order and dependencies are defined in root scripts and `package.json` workspaces. Follow the existing dependency direction (e.g. utils → dv/fmt/gen/val → -utils → br-utils).
+Packages are split by domain (e.g. `commons`, `cnpj-*`, `cpf-*`, `br-utils`). Build order and dependencies are defined in root scripts and `package.json` workspaces. Follow the existing dependency direction (e.g. commons → dv/fmt/gen/val → -utils → br-utils).
 
 ### Build directory
 

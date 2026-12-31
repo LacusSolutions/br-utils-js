@@ -1,13 +1,14 @@
 {
-  "name": "@lacussoft/utils",
-  "version": "1.0.2",
-  "description": "Reusable utilities for Lacus Solutions JavaScript/TypeScript packages",
+  "name": "@lacussoft/br-utils-commons",
+  "version": "0.0.0",
+  "description": "Shared utilities for Lacus Solutions JavaScript/TypeScript packages",
   "license": "MIT",
   "author": {
     "name": "Julio L. Muller",
     "url": "https://github.com/juliolmuller"
   },
   "keywords": [
+    "commons",
     "utils",
     "utilities",
     "helpers",

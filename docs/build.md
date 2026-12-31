@@ -49,7 +49,7 @@ No existing package overrides the default entry points; do not override them wit
 |-----------|---------|---------|
 | fmt / val / gen | camelCase facade fn name | `cpfFmt`, `cnpjVal` |
 | dv | PascalCase class name | `CpfCheckDigits`, `CnpjCheckDigits` |
-| utils / aggregator | camelCase namespace | `lacusUtils`, `cpfUtils`, `brUtils` |
+| commons / aggregator | camelCase namespace | `brUtilsCommons`, `cpfUtils`, `brUtils` |
 
 ## TypeScript setup
 

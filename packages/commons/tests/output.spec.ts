@@ -12,7 +12,7 @@ describe('package distributions', () => {
   );
 
   describe('UMD', () => {
-    describe.each(['utils.js', 'utils.min.js'])('file `%s`', (fileName) => {
+    describe.each(['commons.js', 'commons.min.js'])('file `%s`', (fileName) => {
       const filePath = Bun.resolveSync(`../dist/${fileName}`, import.meta.dir);
       const file = Bun.file(filePath);
 
@@ -22,17 +22,17 @@ describe('package distributions', () => {
 
       describe('when evaluated', () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let lacusUtils: any;
+        let brUtilsCommons: any;
 
         beforeAll(async () => {
           const fileContent = await file.text();
-          const makeGlobalInstance = new Function(`${fileContent}\nreturn lacusUtils;`);
+          const makeGlobalInstance = new Function(`${fileContent}\nreturn brUtilsCommons;`);
 
-          lacusUtils = makeGlobalInstance();
+          brUtilsCommons = makeGlobalInstance();
         });
 
         it('follows the API', () => {
-          const api = { ...lacusUtils };
+          const api = { ...brUtilsCommons };
 
           expect(api).toEqual({
             describeType: expect.anything(),
@@ -41,32 +41,32 @@ describe('package distributions', () => {
           });
         });
 
-        it('exposes a global `lacusUtils` variable', async () => {
-          expect(lacusUtils).toBeTypeOf('object');
+        it('exposes a global `brUtilsCommons` variable', async () => {
+          expect(brUtilsCommons).toBeTypeOf('object');
         });
 
-        it('exposes other resources through the global `lacusUtils` variable', async () => {
-          expect(lacusUtils.describeType?.name).toBe('describeType');
-          expect(lacusUtils.escapeHTML?.name).toBe('escapeHTML');
-          expect(lacusUtils.generateRandomSequence?.name).toBe('generateRandomSequence');
+        it('exposes other resources through the global `brUtilsCommons` variable', async () => {
+          expect(brUtilsCommons.describeType?.name).toBe('describeType');
+          expect(brUtilsCommons.escapeHTML?.name).toBe('escapeHTML');
+          expect(brUtilsCommons.generateRandomSequence?.name).toBe('generateRandomSequence');
         });
 
         it('exposes a `describeType` function', async () => {
-          const { describeType } = lacusUtils;
+          const { describeType } = brUtilsCommons;
           const result = describeType(42);
 
           expect(result).toBe('integer number');
         });
 
         it('exposes an `escapeHTML` function', async () => {
-          const { escapeHTML } = lacusUtils;
+          const { escapeHTML } = brUtilsCommons;
           const result = escapeHTML('<script>alert("Hello, world!");</script>');
 
           expect(result).toBe('&lt;script&gt;alert(&quot;Hello, world!&quot;);&lt;/script&gt;');
         });
 
         it('exposes a `generateRandomSequence` function', async () => {
-          const { generateRandomSequence } = lacusUtils;
+          const { generateRandomSequence } = brUtilsCommons;
           const result = generateRandomSequence(10, 'numeric');
 
           expect(result).toHaveLength(10);
@@ -86,7 +86,7 @@ describe('package distributions', () => {
       });
 
       it('exports using module.exports', async () => {
-        await expect(file.text()).resolves.toContain('module.exports = lacusUtils');
+        await expect(file.text()).resolves.toContain('module.exports = brUtilsCommons');
       });
     });
 
@@ -103,8 +103,8 @@ describe('package distributions', () => {
         await expect(file.exists()).resolves.toBe(true);
       });
 
-      it('declares `lacusUtils` object', () => {
-        expect(content).toContain('declare const lacusUtils');
+      it('declares `brUtilsCommons` object', () => {
+        expect(content).toContain('declare const brUtilsCommons');
       });
 
       it.skip('declares `Nullable` type', () => {

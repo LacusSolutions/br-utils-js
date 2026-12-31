@@ -66,9 +66,9 @@
     "test:ci": "bun test --only-failures"
   },
   "dependencies": {
+    "@lacussoft/br-utils-commons": "workspace:*",
     "@lacussoft/cnpj-fmt": "workspace:*",
     "@lacussoft/cnpj-gen": "workspace:*",
-    "@lacussoft/cnpj-val": "workspace:*",
-    "@lacussoft/utils": "workspace:*"
+    "@lacussoft/cnpj-val": "workspace:*"
   }
 }

@@ -18,7 +18,7 @@ Step-by-step guide for adding a new package to the br-utils-js workspace. Adding
 | `{domain}-dv` | `cpf-dv` |
 | `{domain}-utils` (aggregator) | `cpf-utils` |
 | `br-*` (multi-domain aggregator) | `br-utils` |
-| Foundation utility | `utils` |
+| Foundation utility | `commons` |
 
 ## Step 1: Create the package directory
 
@@ -77,7 +77,7 @@ Copy from the sibling package of the same archetype and update all package-speci
     "test:ci": "bun test --only-failures"
   },
   "dependencies": {
-    "@lacussoft/utils": "workspace:*"
+    "@lacussoft/br-utils-commons": "workspace:*"
   }
 }
 ```
@@ -156,7 +156,7 @@ If the package depends on other internal packages, declare them with `workspace:
 ```json
 {
   "dependencies": {
-    "@lacussoft/utils": "workspace:*",
+    "@lacussoft/br-utils-commons": "workspace:*",
     "@lacussoft/<sibling>": "workspace:*"
   }
 }
@@ -168,7 +168,7 @@ Then run from the project root:
 bun install
 ```
 
-See [dependencies](dependencies.md) for direction rules (e.g. `utils` must not depend on `cpf-fmt`).
+See [dependencies](dependencies.md) for direction rules (e.g. `commons` must not depend on `cpf-fmt`).
 
 ## Step 9: README and initial changeset
 

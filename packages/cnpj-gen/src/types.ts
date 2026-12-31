@@ -1,5 +1,5 @@
 /* eslint-disable @eslint-community/eslint-comments/disable-enable-pair */
-import type { SequenceType } from '@lacussoft/utils';
+import type { SequenceType } from '@lacussoft/br-utils-commons';
 
 import type { CnpjGeneratorOptions } from './cnpj-generator-options';
 

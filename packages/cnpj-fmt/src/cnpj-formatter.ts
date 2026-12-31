@@ -1,4 +1,4 @@
-import { escapeHTML } from '@lacussoft/utils';
+import { escapeHTML } from '@lacussoft/br-utils-commons';
 
 import { CNPJ_LENGTH, CnpjFormatterOptions } from './cnpj-formatter-options';
 import { CnpjFormatterInputLengthException, CnpjFormatterInputTypeError } from './exceptions';

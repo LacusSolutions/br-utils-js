@@ -10,7 +10,7 @@ Do **not** edit repository-root `README.md` or `README.pt.md` directly. Edit `pa
 
 ### Portuguese parity
 
-English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation). The `utils` package has no `README.pt.md`.
+English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation). The `commons` package has no `README.pt.md`.
 
 ### Changelog links
 
@@ -28,7 +28,7 @@ Package `CHANGELOG.md` files are managed by **Changesets**; do not edit them man
 
 | Archetype | Examples | Distinct traits |
 |-----------|----------|-----------------|
-| **Foundation** | `utils` | H1 title instead of cover image; no `Usage` section; per-function API docs; optional `## TypeScript Support`; may link to `src/` and `tests/` |
+| **Foundation** | `commons` | H1 title instead of cover image; no `Usage` section; per-function API docs; optional `## TypeScript Support`; may link to `src/` and `tests/` |
 | **Single-purpose** | `cpf-fmt`, `cpf-val`, `cpf-gen`, `cpf-dv`, `cnpj-*` | Cover image; `Usage` + `API`; options tables; helper function + class pattern |
 | **Aggregator** | `cpf-utils`, `cnpj-utils`, `br-utils` | Cover image; wraps sub-packages; `Usage` inlines sub-package options; `API` lists re-exports; links to sub-package READMEs for full error/option details |
 
@@ -73,10 +73,10 @@ Made with ❤️ by Lacus Solutions
 ![<pkg> for JavaScript](https://br-utils.vercel.app/img/cover_<pkg>.jpg)
 ```
 
-Use the directory/package slug (e.g. `cpf-fmt`, `br-utils`). The `utils` package uses an H1 instead:
+Use the directory/package slug (e.g. `cpf-fmt`, `br-utils`). The `commons` package uses an H1 instead:
 
 ```markdown
-# Lacus Solutions' Utils
+# Lacus Solutions' BR Utils Commons
 ```
 
 ### Badges (always six, in this order)
@@ -94,7 +94,7 @@ Replace `<npm-name>` with the scoped or unscoped npm name from `package.json`:
 
 ### Optional callouts (blockquotes, before description)
 
-Portuguese doc link (all packages except `utils`):
+Portuguese doc link (all packages except `commons`):
 
 ```markdown
 > 🌎 [Acessar documentação em português](https://github.com/LacusSolutions/br-utils-js/blob/main/packages/<pkg>/README.pt.md)
@@ -217,7 +217,7 @@ For legacy frontends, include the UMD build (e.g. minified) in a `<script>` tag;
 ```
 ```
 
-Global names: helper name (`cpfFmt`), instance name (`cpfUtils`, `brUtils`), class name (`CpfCheckDigits`), or `lacusUtils` for `@lacussoft/utils`.
+Global names: helper name (`cpfFmt`), instance name (`cpfUtils`, `brUtils`), class name (`CpfCheckDigits`), or `brUtilsCommons` for `@lacussoft/br-utils-commons`.
 
 ---
 
@@ -399,7 +399,7 @@ When creating or updating a README:
 - [ ] Error behavior (throw vs return) is explicit
 - [ ] Sub-package README links present (aggregators)
 - [ ] CHANGELOG footer links to packages/<pkg>/CHANGELOG.md (file not edited manually)
-- [ ] README.pt.md link present (except utils)
+- [ ] README.pt.md link present (except commons)
 - [ ] README.pt.md updated when README.md changes
 - [ ] br-utils README edits go to packages/br-utils/ only (never repository root)
 - [ ] Footer boilerplate unchanged
@@ -413,7 +413,7 @@ When updating an aggregator, check whether sub-package READMEs changed and sync 
 
 | Archetype | Canonical example |
 |-----------|-------------------|
-| Foundation | `packages/utils/README.md` |
+| Foundation | `packages/commons/README.md` |
 | Formatter | `packages/cpf-fmt/README.md` |
 | Validator | `packages/cpf-val/README.md` |
 | Generator | `packages/cpf-gen/README.md` |

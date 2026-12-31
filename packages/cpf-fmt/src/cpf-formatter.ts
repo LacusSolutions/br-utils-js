@@ -1,4 +1,4 @@
-import { escapeHTML } from '@lacussoft/utils';
+import { escapeHTML } from '@lacussoft/br-utils-commons';
 
 import { CPF_LENGTH, CpfFormatterOptions } from './cpf-formatter-options';
 import { CpfFormatterInputLengthException, CpfFormatterInputTypeError } from './exceptions';

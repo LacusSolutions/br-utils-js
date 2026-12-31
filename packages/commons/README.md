@@ -1,8 +1,10 @@
-# Lacus Solutions' Utils
+![br-utils-commons for JavaScript](https://br-utils.vercel.app/img/cover_commons.jpg)
 
-[![NPM Latest Version](https://img.shields.io/npm/v/@lacussoft/utils)](https://npmjs.com/package/@lacussoft/utils)
-[![Bundle Size](https://img.shields.io/bundlephobia/min/@lacussoft/utils?label=bundle%20size)](https://bundlephobia.com/package/@lacussoft/utils)
-[![Downloads Count](https://img.shields.io/npm/dm/@lacussoft/utils.svg)](https://npmjs.com/package/@lacussoft/utils)
+# Lacus Solutions' BR Utils Commons
+
+[![NPM Latest Version](https://img.shields.io/npm/v/@lacussoft/br-utils-commons)](https://npmjs.com/package/@lacussoft/br-utils-commons)
+[![Bundle Size](https://img.shields.io/bundlephobia/min/@lacussoft/br-utils-commons?label=bundle%20size)](https://bundlephobia.com/package/@lacussoft/br-utils-commons)
+[![Downloads Count](https://img.shields.io/npm/dm/@lacussoft/br-utils-commons.svg)](https://npmjs.com/package/@lacussoft/br-utils-commons)
 [![Test Status](https://img.shields.io/github/actions/workflow/status/LacusSolutions/br-utils-js/ci.yml?label=ci/cd)](https://github.com/LacusSolutions/br-utils-js/actions)
 [![Last Update Date](https://img.shields.io/github/last-commit/LacusSolutions/br-utils-js)](https://github.com/LacusSolutions/br-utils-js)
 [![Project License](https://img.shields.io/github/license/LacusSolutions/br-utils-js)](https://github.com/LacusSolutions/br-utils-js/blob/main/LICENSE)
@@ -26,30 +28,30 @@ A JavaScript/TypeScript reusable utilities library for Lacus Solutions' packages
 
 ```bash
 # using NPM
-$ npm install --save @lacussoft/utils
+$ npm install --save @lacussoft/br-utils-commons
 
 # using Bun
-$ bun add @lacussoft/utils
+$ bun add @lacussoft/br-utils-commons
 ```
 
 ## Quick Start
 
 ```ts
 // ES Modules — named exports
-import { describeType, escapeHTML, generateRandomSequence } from '@lacussoft/utils'
+import { describeType, escapeHTML, generateRandomSequence } from '@lacussoft/br-utils-commons'
 
 // Or import everything within a single variable
-import * as lacusUtils from '@lacussoft/utils'
-lacusUtils.describeType(42)        // 'integer number'
-lacusUtils.escapeHTML('<br>')      // '&lt;br&gt;'
-lacusUtils.generateRandomSequence(10, 'numeric')  // e.g. '9956000611'
+import * as brUtilsCommons from '@lacussoft/br-utils-commons'
+brUtilsCommons.describeType(42)        // 'integer number'
+brUtilsCommons.escapeHTML('<br>')      // '&lt;br&gt;'
+brUtilsCommons.generateRandomSequence(10, 'numeric')  // e.g. '9956000611'
 ```
 
 ```ts
 // CommonJS
-const { describeType, escapeHTML, generateRandomSequence } = require('@lacussoft/utils')
+const { describeType, escapeHTML, generateRandomSequence } = require('@lacussoft/br-utils-commons')
 // or
-const lacusUtils = require('@lacussoft/utils')
+const brUtilsCommons = require('@lacussoft/br-utils-commons')
 ```
 
 Basic usage:
@@ -73,14 +75,14 @@ generateRandomSequence(6, 'alphabetic')    // e.g. 'AXQMZB'
 generateRandomSequence(8, 'alphanumeric')  // e.g. '8ZFB2K09'
 ```
 
-For legacy frontends, include the UMD build in a `<script>` tag; utilities are exposed on the global `lacusUtils`:
+For legacy frontends, include the UMD build in a `<script>` tag; utilities are exposed on the global `brUtilsCommons`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@lacussoft/utils@latest/dist/utils.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@lacussoft/br-utils-commons@latest/dist/commons.min.js"></script>
 <script>
-  lacusUtils.describeType(42)                    // 'integer number'
-  lacusUtils.escapeHTML('<script>...</script>')  // escaped string
-  lacusUtils.generateRandomSequence(10, 'numeric')
+  brUtilsCommons.describeType(42)                    // 'integer number'
+  brUtilsCommons.escapeHTML('<script>...</script>')  // escaped string
+  brUtilsCommons.generateRandomSequence(10, 'numeric')
 </script>
 ```
 
@@ -160,7 +162,7 @@ This project is licensed under the MIT License - see the [LICENSE](https://githu
 
 ## Changelog
 
-See [CHANGELOG](https://github.com/LacusSolutions/br-utils-js/blob/main/packages/utils/CHANGELOG.md) for a list of changes and version history.
+See [CHANGELOG](https://github.com/LacusSolutions/br-utils-js/blob/main/packages/commons/CHANGELOG.md) for a list of changes and version history.
 
 ---
 

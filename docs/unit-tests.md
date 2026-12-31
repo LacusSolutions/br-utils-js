@@ -43,7 +43,7 @@ Test-only changes are **dev-only**, so do not add a changeset for test edits, co
 
 | Archetype | Examples | Typical test files |
 |-----------|----------|-------------------|
-| **Foundation** | `utils` | One `*.spec.ts` per `src/` module + `output.spec.ts` |
+| **Foundation** | `commons` | One `*.spec.ts` per `src/` module + `output.spec.ts` |
 | **Single-purpose** | `cpf-fmt`, `cpf-val`, `cpf-gen`, `cpf-dv`, `cnpj-*` | Helper fn, main class, options class, exceptions, `output.spec.ts` |
 | **Aggregator** | `cpf-utils`, `cnpj-utils`, `br-utils` | Aggregator class spec + `output.spec.ts` (delegation to sub-packages) |
 
@@ -139,7 +139,7 @@ From the repository root:
 |------|---------|
 | All packages (CI) | `bun run test:ci` |
 | All packages with coverage | `bun run test` |
-| Single package | `bun run test:<pkg>` (e.g. `test:cpf-fmt`, `test:utils`, `test:br-utils`) |
+| Single package | `bun run test:<pkg>` (e.g. `test:cpf-fmt`, `test:commons`, `test:br-utils`) |
 | Domain group | `bun run test:cpf`, `bun run test:cnpj`, `bun run test:dv`, etc. |
 
 From a package directory (`packages/<pkg>/`):

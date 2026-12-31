@@ -70,7 +70,7 @@
     "test:ci": "bun test --only-failures"
   },
   "dependencies": {
-    "@lacussoft/utils": "workspace:*",
+    "@lacussoft/br-utils-commons": "workspace:*",
     "cnpj-utils": "workspace:*",
     "cpf-utils": "workspace:*"
   }

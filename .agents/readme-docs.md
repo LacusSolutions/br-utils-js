@@ -17,7 +17,7 @@ Author and maintain `README.md` files under `packages/<pkg>/` following the esta
 ## Agent instructions
 
 - Do **not** edit repository-root `README.md` or `README.pt.md` directly. Edit `packages/br-utils/README.md` and `packages/br-utils/README.pt.md` instead; lint-staged keeps the root copies in sync on commit.
-- English `README.md` is the source of truth; every change must be mirrored faithfully in the package's `README.pt.md` (except `utils`, which has no `README.pt.md`).
+- English `README.md` is the source of truth; every change must be mirrored faithfully in the package's `README.pt.md` (except `commons`, which has no `README.pt.md`).
 - Do not edit `CHANGELOG.md` files manually; READMEs link to the changelog in the footer only.
 
 ## Workflow checklist
@@ -31,7 +31,7 @@ Author and maintain `README.md` files under `packages/<pkg>/` following the esta
 - [ ] Error behavior (throw vs return) is explicit
 - [ ] Sub-package README links present (aggregators)
 - [ ] CHANGELOG footer links to packages/<pkg>/CHANGELOG.md (file not edited manually)
-- [ ] README.pt.md link present (except utils)
+- [ ] README.pt.md link present (except commons)
 - [ ] README.pt.md updated when README.md changes
 - [ ] br-utils README edits go to packages/br-utils/ only (never repository root)
 - [ ] Footer boilerplate unchanged

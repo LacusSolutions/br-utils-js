@@ -10,7 +10,7 @@ Utilitário em JavaScript/TypeScript para formatação de CPF (Cadastro de Pesso
 - ✅ **Agnóstico ao formato**: remove caracteres não numéricos antes de formatar
 - ✅ **Personalizável**: delimitadores (ponto, hífen), mascaramento (intervalo + substituição), escape HTML, codificação de URL
 - ✅ **TypeScript**: Definições de tipo completas e compatível com strict mode
-- ✅ **Dependências mínimas**: Sem dependências externas, apenas o pacote interno `@lacussoft/utils`
+- ✅ **Dependências mínimas**: Sem dependências externas, apenas o pacote interno `@lacussoft/br-utils-commons`
 - ✅ **Tratamento de erros**: callback `onFail` configurável; uso opcional de classes de exceção específicas
 
 ## Instalação

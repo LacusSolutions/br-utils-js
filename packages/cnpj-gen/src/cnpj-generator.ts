@@ -1,5 +1,5 @@
+import { generateRandomSequence } from '@lacussoft/br-utils-commons';
 import { CnpjCheckDigits, CnpjCheckDigitsException } from '@lacussoft/cnpj-dv';
-import { generateRandomSequence } from '@lacussoft/utils';
 
 import { CNPJ_PREFIX_MAX_LENGTH, CnpjGeneratorOptions } from './cnpj-generator-options';
 import type { CnpjGeneratorOptionsInput } from './types';

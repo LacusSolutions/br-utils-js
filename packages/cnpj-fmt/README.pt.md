@@ -13,7 +13,7 @@ Utilitário em JavaScript/TypeScript para formatar CNPJ (Cadastro Nacional da Pe
 - ✅ **Agnóstico ao formato**: Remove caracteres não alfanuméricos e converte para maiúsculas antes de formatar
 - ✅ **Customizável**: Delimitadores (ponto, barra, hífen), mascaramento (intervalo + caractere de substituição), escape HTML e codificação para URL
 - ✅ **TypeScript**: Definições de tipo completas e compatível com strict mode
-- ✅ **Dependências mínimas**: Sem dependências externas, apenas o pacote interno `@lacussoft/utils`
+- ✅ **Dependências mínimas**: Sem dependências externas, apenas o pacote interno `@lacussoft/br-utils-commons`
 - ✅ **Tratamento de erros**: Callback `onFail` configurável; uso opcional de classes de exceção específicas
 
 ## Instalação

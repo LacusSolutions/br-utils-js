@@ -40,6 +40,7 @@ describe('CnpjFormatterTypeError', () => {
 
     it('sets the `actualType` property', () => {
       const error = new TestClass(123, 'number', 'string', 'some error');
+
       expect(error.actualType).toBe('number');
     });
 
@@ -78,10 +79,9 @@ describe('CnpjFormatterInputTypeError', () => {
     });
 
     it('sets the `actualInput` property', () => {
-      const input = 123;
-      const error = new CnpjFormatterInputTypeError(input, 'string');
+      const error = new CnpjFormatterInputTypeError(123, 'string');
 
-      expect(error.actualInput).toBe(input);
+      expect(error.actualInput).toBe(123);
     });
 
     it('sets the `actualType` property', () => {

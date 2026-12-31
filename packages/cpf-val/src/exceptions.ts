@@ -1,4 +1,4 @@
-import { describeType } from '@lacussoft/utils';
+import { describeType } from '@lacussoft/br-utils-commons';
 
 /**
  * Base error class for all `cpf-val` type-related errors.

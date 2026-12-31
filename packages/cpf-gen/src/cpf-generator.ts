@@ -1,5 +1,5 @@
+import { generateRandomSequence } from '@lacussoft/br-utils-commons';
 import { CpfCheckDigits, CpfCheckDigitsException } from '@lacussoft/cpf-dv';
-import { generateRandomSequence } from '@lacussoft/utils';
 
 import { CPF_PREFIX_MAX_LENGTH, CpfGeneratorOptions } from './cpf-generator-options';
 import type { CpfGeneratorOptionsInput } from './types';
