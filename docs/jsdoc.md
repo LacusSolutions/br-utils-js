@@ -49,15 +49,15 @@ export class CpfFormatter {
 /**
  * Base error class for all `cpf-fmt` type-related errors.
  *
- * Extends `TypeError`. Ensures proper prototype chain setup and sets the
- * error name from the constructor automatically.
+ * Extends `CpfUtilsTypeError`. Prototype chain setup and the error name from
+ * the constructor are inherited from `BrUtilsTypeError`.
  */
-export abstract class CpfFormatterTypeError extends TypeError { … }
+export abstract class CpfFormatterTypeError extends CpfUtilsTypeError { … }
 
 /**
  * Error raised when the input provided to the CPF formatter is not of the
- * expected type {@link CpfInput}. Includes both actual and expected type in
- * the error message.
+ * expected type (a string or an array of strings). Includes both actual and
+ * expected type in the error message.
  */
 export class CpfFormatterInputTypeError extends CpfFormatterTypeError { … }
 ```
@@ -107,7 +107,7 @@ Place the `@typedef` block at the top of the file, after imports. Each `@typedef
 
 - Use the concrete error class name (not `Error` or `TypeError` generically).
 - Describe the trigger in one short clause; no full sentence needed.
-- For errors defined in `exceptions.ts` of a sibling sub-package, use the `@typedef` import pattern above so the type resolves in IDE hover.
+- For errors defined in a sibling sub-package's `exceptions.ts` module, use the `@typedef` import pattern above so the type resolves in IDE hover.
 
 ## What not to document
 
@@ -131,6 +131,6 @@ Place the `@typedef` block at the top of the file, after imports. Each `@typedef
 | Concern | Canonical example |
 |---------|-------------------|
 | Class + constructor JSDoc | `packages/cpf-fmt/src/cpf-formatter.ts` |
-| Abstract base error JSDoc | `packages/cpf-fmt/src/exceptions.ts` |
+| Abstract base error JSDoc | `packages/commons/src/exceptions.ts` |
 | `@typedef` imports | `packages/cpf-utils/src/cpf-utils.ts` |
 | Constants JSDoc | `packages/cpf-fmt/src/cpf-formatter-options.ts` |

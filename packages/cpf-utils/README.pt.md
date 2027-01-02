@@ -170,7 +170,7 @@ Consulte [@lacussoft/cpf-fmt](https://github.com/LacusSolutions/br-utils-js/blob
 
 ### Erros e exceções
 
-Os erros e exceções são os mesmos dos pacotes subjacentes. Chamadas a `format` podem lançar erros de tipo/tamanho/opções do formatador; `generate` pode lançar exceções de opções/prefixo do gerador; `isValid` pode lançar erros de tipo de entrada do validador. Veja o README de cada pacote para a lista completa.
+Os erros e exceções são os mesmos dos pacotes subjacentes. Chamadas a `format` podem lançar erros de tipo/tamanho/opções do formatador; `generate` pode lançar exceções de opções/prefixo do gerador; `isValid` pode lançar erros de tipo de entrada do validador. Eles são definidos em `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CpfUtilsTypeError`/`CpfUtilsException`. Veja o README de cada pacote para a lista completa.
 
 ## Contribuição e suporte
 

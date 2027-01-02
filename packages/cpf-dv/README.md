@@ -85,7 +85,7 @@ The `CpfCheckDigits` class accepts multiple input formats:
 
 ### Errors & Exceptions handling
 
-This package uses **Error vs Exception** semantics: *errors* indicate incorrect API use (e.g. wrong type); *exceptions* indicate invalid or ineligible data (e.g. invalid CPF). You can catch specific types or use the base classes.
+This package uses **Error vs Exception** semantics: *errors* indicate incorrect API use (e.g. wrong type); *exceptions* indicate invalid or ineligible data (e.g. invalid CPF). You can catch specific types or use the base classes. These classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CpfUtilsTypeError`/`CpfUtilsException`.
 
 - **CpfCheckDigitsTypeError** (_abstract_) — base for type errors
 - **CpfCheckDigitsInputTypeError** — input is not string or string[]

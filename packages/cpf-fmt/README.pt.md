@@ -129,7 +129,7 @@ formatter.format('12345678910', { hidden: false })   // sobrescreve nesta chamad
 
 ### Exceções
 
-Ao usar `CpfFormatter`, tipo de entrada inválido (não string, não array de strings) sempre lança exceção. Opções inválidas lançam ao construir as opções. Comprimento inválido é repassado ao `onFail` por padrão. Podem ocorrer:
+Ao usar `CpfFormatter`, tipo de entrada inválido (não string, não array de strings) sempre lança exceção. Opções inválidas lançam ao construir as opções. Comprimento inválido é repassado ao `onFail` por padrão. As classes de exceção são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CpfUtilsTypeError`/`CpfUtilsException`. Podem ocorrer:
 
 - **CpfFormatterTypeError** (base para erros de tipo)
 - **CpfFormatterInputTypeError** — a entrada não é string nem string[]

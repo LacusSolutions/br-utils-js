@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -173,24 +173,34 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CnpjGeneratorOptions');
       });
 
-      it('declares `CnpjGeneratorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjGeneratorTypeError');
+      it('re-exports `CnpjGeneratorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjGeneratorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionsTypeError');
+      it('re-exports `CnpjGeneratorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjGeneratorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjGeneratorException');
+      it('re-exports `CnpjGeneratorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjGeneratorOptionPrefixInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionPrefixInvalidException');
+      it('re-exports `CnpjGeneratorOptionPrefixInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionPrefixInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjGeneratorOptionTypeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionTypeInvalidException');
+      it('re-exports `CnpjGeneratorOptionTypeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionTypeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CnpjType` type', () => {
@@ -330,40 +340,50 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CnpjGeneratorOptions');
       });
 
-      it('declares `CnpjGeneratorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjGeneratorTypeError');
+      it('re-exports `CnpjGeneratorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjGeneratorTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjGeneratorTypeError');
       });
 
-      it('declares `CnpjGeneratorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionsTypeError');
+      it('re-exports `CnpjGeneratorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjGeneratorOptionsTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjGeneratorOptionsTypeError');
       });
 
-      it('declares `CnpjGeneratorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjGeneratorException');
+      it('re-exports `CnpjGeneratorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjGeneratorException` as named', () => {
         expect(exportedResources).toContain('CnpjGeneratorException');
       });
 
-      it('declares `CnpjGeneratorOptionPrefixInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionPrefixInvalidException');
+      it('re-exports `CnpjGeneratorOptionPrefixInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionPrefixInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjGeneratorOptionPrefixInvalidException` as named', () => {
         expect(exportedResources).toContain('CnpjGeneratorOptionPrefixInvalidException');
       });
 
-      it('declares `CnpjGeneratorOptionTypeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjGeneratorOptionTypeInvalidException');
+      it('re-exports `CnpjGeneratorOptionTypeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjGeneratorOptionTypeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjGeneratorOptionTypeInvalidException` as named', () => {

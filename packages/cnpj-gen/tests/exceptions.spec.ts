@@ -1,3 +1,10 @@
+import {
+  BrUtilsException,
+  BrUtilsTypeError,
+  CnpjUtilsException,
+  CnpjUtilsTypeError,
+  CpfUtilsTypeError,
+} from '@lacussoft/br-utils-commons';
 import { describe, expect, it } from 'bun:test';
 
 import {
@@ -243,5 +250,28 @@ describe('CnpjGeneratorOptionTypeInvalidException', () => {
 
       expect(exception.message).toBe(actualMessage);
     });
+  });
+});
+
+describe('shared exception hierarchy', () => {
+  it('links package classes to the common CNPJ and BR Utils bases', () => {
+    expect(CnpjGeneratorTypeError.prototype).toBeInstanceOf(CnpjUtilsTypeError);
+    expect(CnpjGeneratorTypeError.prototype).toBeInstanceOf(BrUtilsTypeError);
+    expect(CnpjGeneratorOptionsTypeError.prototype).toBeInstanceOf(CnpjUtilsTypeError);
+    expect(CnpjGeneratorException.prototype).toBeInstanceOf(CnpjUtilsException);
+    expect(CnpjGeneratorException.prototype).toBeInstanceOf(BrUtilsException);
+    expect(CnpjGeneratorOptionPrefixInvalidException.prototype).toBeInstanceOf(CnpjUtilsException);
+  });
+
+  it('catches package type errors through the common bases', () => {
+    try {
+      throw new CnpjGeneratorOptionsTypeError('prefix', 123, 'string');
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(BrUtilsTypeError);
+      expect(error).toBeInstanceOf(CnpjUtilsTypeError);
+      expect(error).not.toBeInstanceOf(BrUtilsException);
+      expect(error).not.toBeInstanceOf(CpfUtilsTypeError);
+    }
   });
 });

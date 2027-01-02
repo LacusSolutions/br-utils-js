@@ -47,6 +47,7 @@ src/
 src/
   util-a.ts
   util-b.ts
+  exceptions.ts  # shared error and exception hierarchy
   types.ts
   index.esm.ts   # named re-exports of all utilities
 ```
@@ -75,29 +76,35 @@ The `onFail` callback is configured in the options object and defaults to return
 
 ## `exceptions.ts` structure
 
-Every package that can fail exposes two abstract base classes plus concrete subclasses:
+All custom error and exception classes are defined in `packages/commons/src/exceptions.ts` and exported from `@lacussoft/br-utils-commons`. Packages that can fail keep a `src/exceptions.ts` module that re-exports their classes from commons with explicit named exports, preserving their existing public paths:
 
 ```ts
-// Abstract type error base
-export abstract class {Domain}{Op}TypeError extends TypeError {
-  public constructor(…) {
-    super(message);
-    Object.setPrototypeOf(this, new.target.prototype);
-    this.name = this.constructor.name;
-  }
-}
-
-// Abstract domain exception base
-export abstract class {Domain}{Op}Exception extends Error {
-  public constructor(…) {
-    super(message);
-    Object.setPrototypeOf(this, new.target.prototype);
-    this.name = this.constructor.name;
-  }
-}
+// packages/cpf-fmt/src/exceptions.ts
+export {
+  CpfFormatterException,
+  CpfFormatterInputTypeError,
+  …
+} from '@lacussoft/br-utils-commons';
 ```
 
-`Object.setPrototypeOf(this, new.target.prototype)` is **required** in every constructor because it fixes the prototype chain when the class is transpiled/bundled. Do not omit it.
+The hierarchy has two parallel abstract roots:
+
+```ts
+export abstract class BrUtilsException extends Error { … }
+export abstract class BrUtilsTypeError extends TypeError { … }
+
+export abstract class CnpjUtilsException extends BrUtilsException { … }
+export abstract class CnpjUtilsTypeError extends BrUtilsTypeError { … }
+export abstract class CpfUtilsException extends BrUtilsException { … }
+export abstract class CpfUtilsTypeError extends BrUtilsTypeError { … }
+
+export abstract class CpfFormatterException extends CpfUtilsException { … }
+export abstract class CpfFormatterTypeError extends CpfUtilsTypeError { … }
+```
+
+Concrete leaf classes extend their package base (for example, `CpfFormatterInputTypeError extends CpfFormatterTypeError`). `BrUtilsException` and `BrUtilsTypeError` hold the shared constructors, which call `Object.setPrototypeOf(this, new.target.prototype)` and set `this.name = this.constructor.name`, so every leaf keeps the proper prototype chain and constructor-derived name automatically.
+
+`Object.setPrototypeOf(this, new.target.prototype)` is **required** in any new root constructor because it fixes the prototype chain when the class is transpiled/bundled. Do not omit it.
 
 ## Index entry points
 

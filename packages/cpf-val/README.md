@@ -105,7 +105,7 @@ validator.isValid(['123', '456', '789', '10'])  // false
 
 ### Errors & Exceptions
 
-This package uses **TypeError** for invalid input type. Invalid CPF values (wrong length, ineligible base) return `false` and do not throw.
+This package uses **TypeError** for invalid input type. Invalid CPF values (wrong length, ineligible base) return `false` and do not throw. These classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CpfUtilsTypeError`/`CpfUtilsException`.
 
 - **CpfValidatorTypeError** (_abstract_) — base for type errors
 - **CpfValidatorInputTypeError** — input is not string or string[]

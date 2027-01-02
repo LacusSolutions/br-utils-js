@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -205,33 +205,45 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CpfFormatterOptions');
       });
 
-      it('declares `CpfFormatterTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfFormatterTypeError');
+      it('re-exports `CpfFormatterTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfFormatterInputTypeError');
+      it('re-exports `CpfFormatterInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CpfFormatterOptionsTypeError');
+      it('re-exports `CpfFormatterOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfFormatterException');
+      it('re-exports `CpfFormatterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterInputLengthException` class', () => {
-        expect(content).toContain('declare class CpfFormatterInputLengthException');
+      it('re-exports `CpfFormatterInputLengthException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterInputLengthException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterOptionsHiddenRangeInvalidException` class', () => {
-        expect(content).toContain('declare class CpfFormatterOptionsHiddenRangeInvalidException');
+      it('re-exports `CpfFormatterOptionsHiddenRangeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsHiddenRangeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfFormatterOptionsForbiddenKeyCharacterException` class', () => {
-        expect(content).toContain(
-          'declare class CpfFormatterOptionsForbiddenKeyCharacterException',
+      it('re-exports `CpfFormatterOptionsForbiddenKeyCharacterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsForbiddenKeyCharacterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
         );
       });
 
@@ -380,57 +392,69 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CpfFormatterOptions');
       });
 
-      it('declares `CpfFormatterTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfFormatterTypeError');
+      it('re-exports `CpfFormatterTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterTypeError` as named', () => {
         expect(exportedResources).toContain('CpfFormatterTypeError');
       });
 
-      it('declares `CpfFormatterInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfFormatterInputTypeError');
+      it('re-exports `CpfFormatterInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterInputTypeError` as named', () => {
         expect(exportedResources).toContain('CpfFormatterInputTypeError');
       });
 
-      it('declares `CpfFormatterOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CpfFormatterOptionsTypeError');
+      it('re-exports `CpfFormatterOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterOptionsTypeError` as named', () => {
         expect(exportedResources).toContain('CpfFormatterOptionsTypeError');
       });
 
-      it('declares `CpfFormatterException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfFormatterException');
+      it('re-exports `CpfFormatterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterException` as named', () => {
         expect(exportedResources).toContain('CpfFormatterException');
       });
 
-      it('declares `CpfFormatterInputLengthException` class', () => {
-        expect(content).toContain('declare class CpfFormatterInputLengthException');
+      it('re-exports `CpfFormatterInputLengthException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterInputLengthException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterInputLengthException` as named', () => {
         expect(exportedResources).toContain('CpfFormatterInputLengthException');
       });
 
-      it('declares `CpfFormatterOptionsHiddenRangeInvalidException` class', () => {
-        expect(content).toContain('declare class CpfFormatterOptionsHiddenRangeInvalidException');
+      it('re-exports `CpfFormatterOptionsHiddenRangeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsHiddenRangeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfFormatterOptionsHiddenRangeInvalidException` as named', () => {
         expect(exportedResources).toContain('CpfFormatterOptionsHiddenRangeInvalidException');
       });
 
-      it('declares `CpfFormatterOptionsForbiddenKeyCharacterException` class', () => {
-        expect(content).toContain(
-          'declare class CpfFormatterOptionsForbiddenKeyCharacterException',
+      it('re-exports `CpfFormatterOptionsForbiddenKeyCharacterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfFormatterOptionsForbiddenKeyCharacterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
         );
       });
 

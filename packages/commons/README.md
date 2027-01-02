@@ -22,6 +22,7 @@ A JavaScript/TypeScript reusable utilities library for Lacus Solutions' packages
 - ✅ **Type description**: Human-readable type strings for error messages (primitives, arrays, `NaN`, `Infinity`)
 - ✅ **HTML escaping**: Escape `&`, `<`, `>`, `"`, `'` for safe output and XSS mitigation
 - ✅ **Random sequences**: Generate numeric, alphabetic, or alphanumeric sequences of any length
+- ✅ **Error hierarchy**: Shared abstract exception and type-error bases for the `cnpj-*` and `cpf-*` packages
 - ✅ **Zero dependencies**: No external dependencies
 
 ## Installation
@@ -88,7 +89,7 @@ For legacy frontends, include the UMD build in a `<script>` tag; utilities are e
 
 ## API
 
-All functions are implemented in [`src/`](src/) and covered by tests in [`tests/`](tests/).
+All utilities and exception classes are implemented in [`src/`](src/) and covered by tests in [`tests/`](tests/).
 
 ### `describeType(value: unknown): string`
 
@@ -130,6 +131,83 @@ Generates a random character sequence of the given length and type.
 
 See [`src/generate-random-sequence.ts`](src/generate-random-sequence.ts), [`src/types.ts`](src/types.ts), and [`tests/generate-random-sequence.spec.ts`](tests/generate-random-sequence.spec.ts).
 
+### Exceptions and error hierarchy
+
+All custom error and exception classes are defined in [`src/exceptions.ts`](src/exceptions.ts). They form two parallel abstract hierarchies rooted at `BrUtilsException` and `BrUtilsTypeError`. Every class calls `Object.setPrototypeOf` in its constructor and takes its `name` from the concrete constructor.
+
+#### `BrUtilsException` hierarchy (business rule and flow exceptions)
+
+- **`BrUtilsException`** (_abstract_) extends `Error`
+  - **`CnpjUtilsException`** (_abstract_)
+    - **`CnpjCheckDigitsException`** (_abstract_)
+      - `CnpjCheckDigitsInputLengthException`
+      - `CnpjCheckDigitsInputInvalidException`
+    - **`CnpjFormatterException`** (_abstract_)
+      - `CnpjFormatterInputLengthException`
+      - `CnpjFormatterOptionsHiddenRangeInvalidException`
+      - `CnpjFormatterOptionsForbiddenKeyCharacterException`
+    - **`CnpjGeneratorException`** (_abstract_)
+      - `CnpjGeneratorOptionPrefixInvalidException`
+      - `CnpjGeneratorOptionTypeInvalidException`
+    - **`CnpjValidatorException`** (_abstract_)
+      - `CnpjValidatorOptionTypeInvalidException`
+  - **`CpfUtilsException`** (_abstract_)
+    - **`CpfCheckDigitsException`** (_abstract_)
+      - `CpfCheckDigitsInputLengthException`
+      - `CpfCheckDigitsInputInvalidException`
+    - **`CpfFormatterException`** (_abstract_)
+      - `CpfFormatterInputLengthException`
+      - `CpfFormatterOptionsHiddenRangeInvalidException`
+      - `CpfFormatterOptionsForbiddenKeyCharacterException`
+    - **`CpfGeneratorException`** (_abstract_)
+      - `CpfGeneratorOptionPrefixInvalidException`
+    - **`CpfValidatorException`** (_abstract_)
+
+#### `BrUtilsTypeError` hierarchy (invalid types)
+
+- **`BrUtilsTypeError`** (_abstract_) extends `TypeError` and stores `actualInput`, `actualType`, and `expectedType`
+  - **`CnpjUtilsTypeError`** (_abstract_)
+    - **`CnpjCheckDigitsTypeError`** (_abstract_)
+      - `CnpjCheckDigitsInputTypeError`
+    - **`CnpjFormatterTypeError`** (_abstract_)
+      - `CnpjFormatterInputTypeError`
+      - `CnpjFormatterOptionsTypeError`
+    - **`CnpjGeneratorTypeError`** (_abstract_)
+      - `CnpjGeneratorOptionsTypeError`
+    - **`CnpjValidatorTypeError`** (_abstract_)
+      - `CnpjValidatorInputTypeError`
+      - `CnpjValidatorOptionsTypeError`
+  - **`CpfUtilsTypeError`** (_abstract_)
+    - **`CpfCheckDigitsTypeError`** (_abstract_)
+      - `CpfCheckDigitsInputTypeError`
+    - **`CpfFormatterTypeError`** (_abstract_)
+      - `CpfFormatterInputTypeError`
+      - `CpfFormatterOptionsTypeError`
+    - **`CpfGeneratorTypeError`** (_abstract_)
+      - `CpfGeneratorOptionsTypeError`
+    - **`CpfValidatorTypeError`** (_abstract_)
+      - `CpfValidatorInputTypeError`
+
+```ts
+import {
+  BrUtilsTypeError,
+  CnpjFormatterInputTypeError,
+  CnpjUtilsTypeError,
+} from '@lacussoft/br-utils-commons'
+
+try {
+  throw new CnpjFormatterInputTypeError(123, 'string')
+} catch (error) {
+  error instanceof CnpjFormatterInputTypeError // true
+  error instanceof CnpjUtilsTypeError          // true
+  error instanceof BrUtilsTypeError            // true
+}
+```
+
+The `cnpj-*` and `cpf-*` packages re-export their own exception classes from their existing entry points, so current imports keep working.
+
+See [`src/exceptions.ts`](src/exceptions.ts) and [`tests/exceptions.spec.ts`](tests/exceptions.spec.ts).
+
 ### Exports summary
 
 | Export | Type | Description |
@@ -137,9 +215,12 @@ See [`src/generate-random-sequence.ts`](src/generate-random-sequence.ts), [`src/
 | `describeType` | `(value: unknown) => string` | Type description for error messages |
 | `escapeHTML` | `(value: string) => string` | HTML entity escaping |
 | `generateRandomSequence` | `(size: number, type: SequenceType) => string` | Random sequence generation |
+| `BrUtilsException`, `BrUtilsTypeError` | abstract classes | Root exception and type error bases |
+| `CnpjUtilsException`, `CnpjUtilsTypeError`, `CpfUtilsException`, `CpfUtilsTypeError` | abstract classes | CNPJ and CPF domain bases |
+| Package exception classes | classes | CNPJ/CPF package bases and concrete errors; see the hierarchy above |
 | `SequenceType` | `'alphabetic' \| 'alphanumeric' \| 'numeric'` | Type for sequence kind |
 
-Default export: frozen object `{ describeType, escapeHTML, generateRandomSequence }`.
+Default export: frozen object containing all runtime named exports (`describeType`, `escapeHTML`, `generateRandomSequence`, and all exception classes).
 
 ## TypeScript Support
 

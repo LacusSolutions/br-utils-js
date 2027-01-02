@@ -139,7 +139,7 @@ Consulte [cpf-utils](https://github.com/LacusSolutions/br-utils-js/blob/main/pac
 
 ### Erros e exceções
 
-Os erros e exceções são os mesmos de `cpf-utils` e `cnpj-utils`. O construtor de `BrUtils` e os setters `cpf`/`cnpj` podem lançar os mesmos erros dos construtores dos pacotes subjacentes. Veja o README de cada pacote para a lista completa.
+Os erros e exceções são os mesmos de `cpf-utils` e `cnpj-utils`. O construtor de `BrUtils` e os setters `cpf`/`cnpj` podem lançar os mesmos erros dos construtores dos pacotes subjacentes. Eles são definidos em `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através das bases de domínio CNPJ e CPF (`CnpjUtilsTypeError`/`CnpjUtilsException`, `CpfUtilsTypeError`/`CpfUtilsException`). Veja o README de cada pacote para a lista completa.
 
 ## Contribuição e suporte
 

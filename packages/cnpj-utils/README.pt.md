@@ -185,7 +185,7 @@ Consulte [@lacussoft/cnpj-fmt](https://github.com/LacusSolutions/br-utils-js/blo
 
 ### Erros e exceções
 
-Os erros e exceções são os mesmos dos pacotes subjacentes. Chamadas a `format` podem lançar erros de tipo/tamanho/opções do formatador; `generate` pode lançar exceções de opções/prefixo/tipo do gerador; `isValid` pode lançar erros de tipo de entrada/opções do validador e exceção de tipo de opção inválido. Veja o README de cada pacote para a lista completa.
+Os erros e exceções são os mesmos dos pacotes subjacentes. Chamadas a `format` podem lançar erros de tipo/tamanho/opções do formatador; `generate` pode lançar exceções de opções/prefixo/tipo do gerador; `isValid` pode lançar erros de tipo de entrada/opções do validador e exceção de tipo de opção inválido. Eles são definidos em `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CnpjUtilsTypeError`/`CnpjUtilsException`. Veja o README de cada pacote para a lista completa.
 
 ## Contribuição e suporte
 

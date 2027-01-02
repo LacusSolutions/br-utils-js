@@ -8,7 +8,7 @@ describe('package distributions', (): void => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', (): void => {

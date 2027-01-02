@@ -186,7 +186,7 @@ See [@lacussoft/cpf-fmt](https://github.com/LacusSolutions/br-utils-js/blob/main
 
 ### Errors & Exceptions
 
-Errors and exceptions are the same as in the underlying packages. Format calls can throw formatter type/length/options errors; generate can throw generator options/prefix exceptions; isValid can throw validator input type errors. See each package's README for the full list.
+Errors and exceptions are the same as in the underlying packages. Format calls can throw formatter type/length/options errors; generate can throw generator options/prefix exceptions; isValid can throw validator input type errors. They are defined in `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CpfUtilsTypeError`/`CpfUtilsException`. See each package's README for the full list.
 
 ## Contribution & Support
 

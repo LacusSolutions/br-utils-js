@@ -152,7 +152,7 @@ See [cpf-utils](https://github.com/LacusSolutions/br-utils-js/blob/main/packages
 
 ### Errors & Exceptions
 
-Errors and exceptions are the same as in `cpf-utils` and `cnpj-utils`. The `BrUtils` constructor and the `cpf`/`cnpj` setters can throw the same errors as the underlying package constructors. See each package’s README for the full list.
+Errors and exceptions are the same as in `cpf-utils` and `cnpj-utils`. The `BrUtils` constructor and the `cpf`/`cnpj` setters can throw the same errors as the underlying package constructors. They are defined in `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through the CNPJ and CPF domain bases (`CnpjUtilsTypeError`/`CnpjUtilsException`, `CpfUtilsTypeError`/`CpfUtilsException`). See each package’s README for the full list.
 
 ## Contribution & Support
 

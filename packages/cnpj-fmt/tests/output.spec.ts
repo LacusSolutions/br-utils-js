@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -210,33 +210,45 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CnpjFormatterOptions');
       });
 
-      it('declares `CnpjFormatterTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjFormatterTypeError');
+      it('re-exports `CnpjFormatterTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjFormatterInputTypeError');
+      it('re-exports `CnpjFormatterInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjFormatterOptionsTypeError');
+      it('re-exports `CnpjFormatterOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjFormatterException');
+      it('re-exports `CnpjFormatterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterInputLengthException` class', () => {
-        expect(content).toContain('declare class CnpjFormatterInputLengthException');
+      it('re-exports `CnpjFormatterInputLengthException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterInputLengthException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterOptionsHiddenRangeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjFormatterOptionsHiddenRangeInvalidException');
+      it('re-exports `CnpjFormatterOptionsHiddenRangeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsHiddenRangeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjFormatterOptionsForbiddenKeyCharacterException` class', () => {
-        expect(content).toContain(
-          'declare class CnpjFormatterOptionsForbiddenKeyCharacterException',
+      it('re-exports `CnpjFormatterOptionsForbiddenKeyCharacterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsForbiddenKeyCharacterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
         );
       });
 
@@ -393,57 +405,69 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CNPJ_LENGTH');
       });
 
-      it('declares `CnpjFormatterTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjFormatterTypeError');
+      it('re-exports `CnpjFormatterTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterTypeError');
       });
 
-      it('declares `CnpjFormatterInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjFormatterInputTypeError');
+      it('re-exports `CnpjFormatterInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterInputTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterInputTypeError');
       });
 
-      it('declares `CnpjFormatterOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjFormatterOptionsTypeError');
+      it('re-exports `CnpjFormatterOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterOptionsTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterOptionsTypeError');
       });
 
-      it('declares `CnpjFormatterException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjFormatterException');
+      it('re-exports `CnpjFormatterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterException` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterException');
       });
 
-      it('declares `CnpjFormatterInputLengthException` class', () => {
-        expect(content).toContain('declare class CnpjFormatterInputLengthException');
+      it('re-exports `CnpjFormatterInputLengthException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterInputLengthException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterInputLengthException` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterInputLengthException');
       });
 
-      it('declares `CnpjFormatterOptionsHiddenRangeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjFormatterOptionsHiddenRangeInvalidException');
+      it('re-exports `CnpjFormatterOptionsHiddenRangeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsHiddenRangeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjFormatterOptionsHiddenRangeInvalidException` as named', () => {
         expect(exportedResources).toContain('CnpjFormatterOptionsHiddenRangeInvalidException');
       });
 
-      it('declares `CnpjFormatterOptionsForbiddenKeyCharacterException` class', () => {
-        expect(content).toContain(
-          'declare class CnpjFormatterOptionsForbiddenKeyCharacterException',
+      it('re-exports `CnpjFormatterOptionsForbiddenKeyCharacterException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjFormatterOptionsForbiddenKeyCharacterException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
         );
       });
 

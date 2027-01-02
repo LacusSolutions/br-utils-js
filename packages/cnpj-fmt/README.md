@@ -148,7 +148,7 @@ formatter.format('RK0CMT3W000100', { hidden: false }) // override for this call:
 
 ### Exceptions
 
-When using `CnpjFormatter`, invalid input type (non-string, non–array of strings) always throws. Invalid options throw when building options. Invalid length is passed to `onFail` by default. You may see:
+When using `CnpjFormatter`, invalid input type (non-string, non–array of strings) always throws. Invalid options throw when building options. Invalid length is passed to `onFail` by default. Exception classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CnpjUtilsTypeError`/`CnpjUtilsException`. You may see:
 
 - **CnpjFormatterTypeError** (base for type errors)
 - **CnpjFormatterInputTypeError** — input is not string or string[]

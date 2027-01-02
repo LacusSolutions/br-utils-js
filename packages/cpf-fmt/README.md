@@ -142,7 +142,7 @@ formatter.format('12345678910', { hidden: false })   // override for this call: 
 
 ### Exceptions
 
-When using `CpfFormatter`, invalid input type (non-string, non–array of strings) always throws. Invalid options throw when building options. Invalid length is passed to `onFail` by default. You may see:
+When using `CpfFormatter`, invalid input type (non-string, non–array of strings) always throws. Invalid options throw when building options. Invalid length is passed to `onFail` by default. Exception classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CpfUtilsTypeError`/`CpfUtilsException`. You may see:
 
 - **CpfFormatterTypeError** (base for type errors)
 - **CpfFormatterInputTypeError** — input is not string or string[]

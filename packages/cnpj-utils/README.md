@@ -198,7 +198,7 @@ See [@lacussoft/cnpj-fmt](https://github.com/LacusSolutions/br-utils-js/blob/mai
 
 ### Errors & Exceptions
 
-Errors and exceptions are the same as in the underlying packages. Format calls can throw formatter type/length/options errors; generate can throw generator options/prefix/type exceptions; isValid can throw validator input/options type errors and option type invalid exception. See each package’s README for the full list.
+Errors and exceptions are the same as in the underlying packages. Format calls can throw formatter type/length/options errors; generate can throw generator options/prefix/type exceptions; isValid can throw validator input/options type errors and option type invalid exception. They are defined in `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CnpjUtilsTypeError`/`CnpjUtilsException`. See each package’s README for the full list.
 
 ## Contribution & Support
 

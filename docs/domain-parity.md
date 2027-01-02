@@ -49,7 +49,7 @@ When a feature or fix is applied to one domain, verify the following in the coun
 
 - [ ] Same change in the main class (`{domain}-{op}.ts`) if logic is symmetric
 - [ ] Same change in the options class (`{domain}-{op}-options.ts`) if a new option is added
-- [ ] Same new exception class in `exceptions.ts` if a new error case is introduced
+- [ ] Same new exception class in `packages/commons/src/exceptions.ts` if a new error case is introduced
 - [ ] Same `@throws` annotation in JSDoc per [JSDoc conventions](jsdoc.md)
 - [ ] Same test cases in `tests/` per [unit tests](unit-tests.md)
 - [ ] Both packages included in the changeset if user-facing per [changelogs](changelogs.md)

@@ -131,7 +131,7 @@ options.all      // cópia superficial congelada das opções atuais
 
 ### Erros e exceções
 
-Este pacote usa **TypeError** para tipos de opção inválidos e **Exception** para valores inválidos (`prefix` ou `type`). Você pode capturar classes específicas ou as bases.
+Este pacote usa **TypeError** para tipos de opção inválidos e **Exception** para valores inválidos (`prefix` ou `type`). Você pode capturar classes específicas ou as bases. Essas classes são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CnpjUtilsTypeError`/`CnpjUtilsException`.
 
 - **CnpjGeneratorTypeError** (_abstract_) — base para erros de tipo em opções
 - **CnpjGeneratorOptionsTypeError** — uma opção tem tipo incorreto (ex.: `prefix` não é string)
