@@ -135,7 +135,7 @@ formatter.format('RK0CMT3W000100', { hidden: false })   // sobrescreve nesta cha
 
 ### Exceções
 
-Ao usar `CnpjFormatter`, tipo de entrada inválido (não string, não array de strings) sempre lança exceção. Opções inválidas lançam ao construir as opções. Tamanho inválido é repassado ao `onFail` por padrão. Você pode encontrar:
+Ao usar `CnpjFormatter`, tipo de entrada inválido (não string, não array de strings) sempre lança exceção. Opções inválidas lançam ao construir as opções. Tamanho inválido é repassado ao `onFail` por padrão. As classes de exceção são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CnpjUtilsTypeError`/`CnpjUtilsException`. Você pode encontrar:
 
 - **CnpjFormatterTypeError** (base para erros de tipo)
 - **CnpjFormatterInputTypeError** — entrada não é string nem string[]

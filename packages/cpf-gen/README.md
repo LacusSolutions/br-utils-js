@@ -135,7 +135,7 @@ options.all      // frozen shallow copy of current options
 
 ### Errors & Exceptions
 
-This package uses **TypeError** for invalid option types and **Exception** for invalid option values (e.g. `prefix`). You can catch specific classes or the base types.
+This package uses **TypeError** for invalid option types and **Exception** for invalid option values (e.g. `prefix`). You can catch specific classes or the base types. These classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CpfUtilsTypeError`/`CpfUtilsException`.
 
 - **CpfGeneratorTypeError** (_abstract_) — base for option type errors
 - **CpfGeneratorOptionsTypeError** — an option has the wrong type (e.g. `prefix` not a string)

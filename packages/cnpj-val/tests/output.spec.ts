@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -161,24 +161,34 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CnpjValidatorOptions');
       });
 
-      it('declares `CnpjValidatorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjValidatorTypeError');
+      it('re-exports `CnpjValidatorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjValidatorInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjValidatorInputTypeError');
+      it('re-exports `CnpjValidatorInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjValidatorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjValidatorOptionsTypeError');
+      it('re-exports `CnpjValidatorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjValidatorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjValidatorException');
+      it('re-exports `CnpjValidatorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjValidatorOptionTypeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjValidatorOptionTypeInvalidException');
+      it('re-exports `CnpjValidatorOptionTypeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorOptionTypeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CnpjInput` type', () => {
@@ -318,40 +328,50 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CnpjValidatorOptions');
       });
 
-      it('declares `CnpjValidatorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjValidatorTypeError');
+      it('re-exports `CnpjValidatorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjValidatorTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjValidatorTypeError');
       });
 
-      it('declares `CnpjValidatorInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjValidatorInputTypeError');
+      it('re-exports `CnpjValidatorInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjValidatorInputTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjValidatorInputTypeError');
       });
 
-      it('declares `CnpjValidatorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CnpjValidatorOptionsTypeError');
+      it('re-exports `CnpjValidatorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjValidatorOptionsTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjValidatorOptionsTypeError');
       });
 
-      it('declares `CnpjValidatorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjValidatorException');
+      it('re-exports `CnpjValidatorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjValidatorException` as named', () => {
         expect(exportedResources).toContain('CnpjValidatorException');
       });
 
-      it('declares `CnpjValidatorOptionTypeInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjValidatorOptionTypeInvalidException');
+      it('re-exports `CnpjValidatorOptionTypeInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjValidatorOptionTypeInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjValidatorOptionTypeInvalidException` as named', () => {

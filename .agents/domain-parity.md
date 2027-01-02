@@ -23,7 +23,7 @@ Use this harness when a change touches CPF packages and you need to determine wh
 
 - [ ] Same change in the main class (`{domain}-{op}.ts`) if logic is symmetric
 - [ ] Same change in the options class (`{domain}-{op}-options.ts`) if a new option is added
-- [ ] Same new exception class in `exceptions.ts` if a new error case is introduced
+- [ ] Same new exception class in `packages/commons/src/exceptions.ts` if a new error case is introduced
 - [ ] Same `@throws` annotation in JSDoc per [jsdoc](jsdoc.md)
 - [ ] Same test cases in `tests/` per [unit-tests](unit-tests.md)
 - [ ] Both packages included in the changeset if user-facing per [changelogs](changelogs.md)

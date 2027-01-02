@@ -146,7 +146,7 @@ options.all            // frozen shallow copy of current options
 
 ### Errors & Exceptions
 
-This package uses **TypeError** for invalid option/input types and **Exception** for invalid option values. You can catch specific classes or the base types.
+This package uses **TypeError** for invalid option/input types and **Exception** for invalid option values. You can catch specific classes or the base types. These classes are re-exported from `@lacussoft/br-utils-commons`, where they inherit from `BrUtilsTypeError`/`BrUtilsException` through `CnpjUtilsTypeError`/`CnpjUtilsException`.
 
 - **CnpjValidatorTypeError** (_abstract_) — base for type errors
 - **CnpjValidatorInputTypeError** — input is not string or string[]

@@ -1,3 +1,10 @@
+import {
+  BrUtilsException,
+  BrUtilsTypeError,
+  CnpjUtilsTypeError,
+  CpfUtilsException,
+  CpfUtilsTypeError,
+} from '@lacussoft/br-utils-commons';
 import { describe, expect, it } from 'bun:test';
 
 import {
@@ -241,5 +248,28 @@ describe('CpfCheckDigitsInputInvalidException', () => {
 
       expect(exception.message).toBe(actualMessage);
     });
+  });
+});
+
+describe('shared exception hierarchy', () => {
+  it('links package classes to the common CPF and BR Utils bases', () => {
+    expect(CpfCheckDigitsTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfCheckDigitsTypeError.prototype).toBeInstanceOf(BrUtilsTypeError);
+    expect(CpfCheckDigitsInputTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfCheckDigitsException.prototype).toBeInstanceOf(CpfUtilsException);
+    expect(CpfCheckDigitsException.prototype).toBeInstanceOf(BrUtilsException);
+    expect(CpfCheckDigitsInputInvalidException.prototype).toBeInstanceOf(CpfUtilsException);
+  });
+
+  it('catches package type errors through the common bases', () => {
+    try {
+      throw new CpfCheckDigitsInputTypeError(123, 'string');
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(BrUtilsTypeError);
+      expect(error).toBeInstanceOf(CpfUtilsTypeError);
+      expect(error).not.toBeInstanceOf(BrUtilsException);
+      expect(error).not.toBeInstanceOf(CnpjUtilsTypeError);
+    }
   });
 });

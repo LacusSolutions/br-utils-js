@@ -133,7 +133,7 @@ options.all            // cópia superficial congelada das opções atuais
 
 ### Erros e exceções
 
-Este pacote usa **TypeError** para tipos de opção/entrada inválidos e **Exception** para valores de opção inválidos. Você pode capturar classes específicas ou as bases.
+Este pacote usa **TypeError** para tipos de opção/entrada inválidos e **Exception** para valores de opção inválidos. Você pode capturar classes específicas ou as bases. Essas classes são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CnpjUtilsTypeError`/`CnpjUtilsException`.
 
 - **CnpjValidatorTypeError** (_abstract_) — base para erros de tipo
 - **CnpjValidatorInputTypeError** — entrada não é string nem string[]

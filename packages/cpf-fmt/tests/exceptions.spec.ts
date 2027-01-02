@@ -1,3 +1,10 @@
+import {
+  BrUtilsException,
+  BrUtilsTypeError,
+  CnpjUtilsTypeError,
+  CpfUtilsException,
+  CpfUtilsTypeError,
+} from '@lacussoft/br-utils-commons';
 import { describe, expect, it } from 'bun:test';
 
 import {
@@ -423,5 +430,28 @@ describe('CpfFormatterOptionsForbiddenKeyCharacterException', () => {
 
       expect(exception.message).toBe(actualMessage);
     });
+  });
+});
+
+describe('shared exception hierarchy', () => {
+  it('links package classes to the common CPF and BR Utils bases', () => {
+    expect(CpfFormatterTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfFormatterTypeError.prototype).toBeInstanceOf(BrUtilsTypeError);
+    expect(CpfFormatterInputTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfFormatterException.prototype).toBeInstanceOf(CpfUtilsException);
+    expect(CpfFormatterException.prototype).toBeInstanceOf(BrUtilsException);
+    expect(CpfFormatterInputLengthException.prototype).toBeInstanceOf(CpfUtilsException);
+  });
+
+  it('catches package type errors through the common bases', () => {
+    try {
+      throw new CpfFormatterInputTypeError(123, 'string');
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(BrUtilsTypeError);
+      expect(error).toBeInstanceOf(CpfUtilsTypeError);
+      expect(error).not.toBeInstanceOf(BrUtilsException);
+      expect(error).not.toBeInstanceOf(CnpjUtilsTypeError);
+    }
   });
 });

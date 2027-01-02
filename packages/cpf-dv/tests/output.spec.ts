@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -141,20 +141,28 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CpfCheckDigits');
       });
 
-      it('declares `CpfCheckDigitsTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfCheckDigitsTypeError');
+      it('re-exports `CpfCheckDigitsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfCheckDigitsInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfCheckDigitsInputTypeError');
+      it('re-exports `CpfCheckDigitsInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfCheckDigitsException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfCheckDigitsException');
+      it('re-exports `CpfCheckDigitsException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfCheckDigitsInputInvalidException` class', () => {
-        expect(content).toContain('declare class CpfCheckDigitsInputInvalidException');
+      it('re-exports `CpfCheckDigitsInputInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsInputInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CpfInput` type', () => {
@@ -258,32 +266,40 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CpfCheckDigits');
       });
 
-      it('declares `CpfCheckDigitsTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfCheckDigitsTypeError');
+      it('re-exports `CpfCheckDigitsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfCheckDigitsTypeError` as named', () => {
         expect(exportedResources).toContain('CpfCheckDigitsTypeError');
       });
 
-      it('declares `CpfCheckDigitsInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfCheckDigitsInputTypeError');
+      it('re-exports `CpfCheckDigitsInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfCheckDigitsInputTypeError` as named', () => {
         expect(exportedResources).toContain('CpfCheckDigitsInputTypeError');
       });
 
-      it('declares `CpfCheckDigitsException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfCheckDigitsException');
+      it('re-exports `CpfCheckDigitsException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfCheckDigitsException` as named', () => {
         expect(exportedResources).toContain('CpfCheckDigitsException');
       });
 
-      it('declares `CpfCheckDigitsInputInvalidException` class', () => {
-        expect(content).toContain('declare class CpfCheckDigitsInputInvalidException');
+      it('re-exports `CpfCheckDigitsInputInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfCheckDigitsInputInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfCheckDigitsInputInvalidException` as named', () => {

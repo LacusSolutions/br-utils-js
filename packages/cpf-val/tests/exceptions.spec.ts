@@ -1,3 +1,10 @@
+import {
+  BrUtilsException,
+  BrUtilsTypeError,
+  CnpjUtilsTypeError,
+  CpfUtilsException,
+  CpfUtilsTypeError,
+} from '@lacussoft/br-utils-commons';
 import { describe, expect, it } from 'bun:test';
 
 import {
@@ -131,5 +138,27 @@ describe('CpfValidatorException', () => {
 
       expect(exception.message).toBe('some error');
     });
+  });
+});
+
+describe('shared exception hierarchy', () => {
+  it('links package classes to the common CPF and BR Utils bases', () => {
+    expect(CpfValidatorTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfValidatorTypeError.prototype).toBeInstanceOf(BrUtilsTypeError);
+    expect(CpfValidatorInputTypeError.prototype).toBeInstanceOf(CpfUtilsTypeError);
+    expect(CpfValidatorException.prototype).toBeInstanceOf(CpfUtilsException);
+    expect(CpfValidatorException.prototype).toBeInstanceOf(BrUtilsException);
+  });
+
+  it('catches package type errors through the common bases', () => {
+    try {
+      throw new CpfValidatorInputTypeError(123, 'string');
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(BrUtilsTypeError);
+      expect(error).toBeInstanceOf(CpfUtilsTypeError);
+      expect(error).not.toBeInstanceOf(BrUtilsException);
+      expect(error).not.toBeInstanceOf(CnpjUtilsTypeError);
+    }
   });
 });

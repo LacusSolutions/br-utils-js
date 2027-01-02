@@ -93,7 +93,7 @@ validator.isValid(['123', '456', '789', '10'])  // false
 
 ### Erros e exceções
 
-Este pacote usa **TypeError** para tipo de entrada inválido. Valores de CPF inválidos (tamanho errado, base ineligível) retornam `false` e não lançam exceção.
+Este pacote usa **TypeError** para tipo de entrada inválido. Valores de CPF inválidos (tamanho errado, base ineligível) retornam `false` e não lançam exceção. Essas classes são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CpfUtilsTypeError`/`CpfUtilsException`.
 
 - **CpfValidatorTypeError** (_abstract_) — base para erros de tipo
 - **CpfValidatorInputTypeError** — entrada não é string nem string[]

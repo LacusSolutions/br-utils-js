@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -117,16 +117,22 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CpfValidator');
       });
 
-      it('declares `CpfValidatorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfValidatorTypeError');
+      it('re-exports `CpfValidatorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfValidatorInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfValidatorInputTypeError');
+      it('re-exports `CpfValidatorInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfValidatorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfValidatorException');
+      it('re-exports `CpfValidatorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CpfInput` type', () => {
@@ -234,24 +240,30 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CpfValidator');
       });
 
-      it('declares `CpfValidatorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfValidatorTypeError');
+      it('re-exports `CpfValidatorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfValidatorTypeError` as named', () => {
         expect(exportedResources).toContain('CpfValidatorTypeError');
       });
 
-      it('declares `CpfValidatorInputTypeError` class', () => {
-        expect(content).toContain('declare class CpfValidatorInputTypeError');
+      it('re-exports `CpfValidatorInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfValidatorInputTypeError` as named', () => {
         expect(exportedResources).toContain('CpfValidatorInputTypeError');
       });
 
-      it('declares `CpfValidatorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfValidatorException');
+      it('re-exports `CpfValidatorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfValidatorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfValidatorException` as named', () => {

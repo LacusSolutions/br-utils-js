@@ -86,7 +86,7 @@ A classe `CnpjCheckDigits` aceita múltiplos formatos de entrada:
 
 ### Erros e exceções
 
-Este pacote usa a distinção **Error vs Exception**: *errors* indicam uso incorreto da API (ex.: tipo errado); *exceptions* indicam dados inválidos ou ineligíveis (ex.: CNPJ inválido). Você pode capturar tipos específicos ou usar as classes base.
+Este pacote usa a distinção **Error vs Exception**: *errors* indicam uso incorreto da API (ex.: tipo errado); *exceptions* indicam dados inválidos ou ineligíveis (ex.: CNPJ inválido). Você pode capturar tipos específicos ou usar as classes base. Essas classes são reexportadas de `@lacussoft/br-utils-commons`, onde herdam de `BrUtilsTypeError`/`BrUtilsException` através de `CnpjUtilsTypeError`/`CnpjUtilsException`.
 
 - **CnpjCheckDigitsTypeError** (_abstract_) — base para erros de tipo
 - **CnpjCheckDigitsInputTypeError** — entrada não é string nem string[]

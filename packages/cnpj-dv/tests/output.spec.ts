@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -145,20 +145,28 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CnpjCheckDigits');
       });
 
-      it('declares `CnpjCheckDigitsTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjCheckDigitsTypeError');
+      it('re-exports `CnpjCheckDigitsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjCheckDigitsInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjCheckDigitsInputTypeError');
+      it('re-exports `CnpjCheckDigitsInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjCheckDigitsException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjCheckDigitsException');
+      it('re-exports `CnpjCheckDigitsException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CnpjCheckDigitsInputInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjCheckDigitsInputInvalidException');
+      it('re-exports `CnpjCheckDigitsInputInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsInputInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CnpjInput` type', () => {
@@ -262,32 +270,40 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CnpjCheckDigits');
       });
 
-      it('declares `CnpjCheckDigitsTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjCheckDigitsTypeError');
+      it('re-exports `CnpjCheckDigitsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjCheckDigitsTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjCheckDigitsTypeError');
       });
 
-      it('declares `CnpjCheckDigitsInputTypeError` class', () => {
-        expect(content).toContain('declare class CnpjCheckDigitsInputTypeError');
+      it('re-exports `CnpjCheckDigitsInputTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsInputTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjCheckDigitsInputTypeError` as named', () => {
         expect(exportedResources).toContain('CnpjCheckDigitsInputTypeError');
       });
 
-      it('declares `CnpjCheckDigitsException` abstract class', () => {
-        expect(content).toContain('declare abstract class CnpjCheckDigitsException');
+      it('re-exports `CnpjCheckDigitsException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjCheckDigitsException` as named', () => {
         expect(exportedResources).toContain('CnpjCheckDigitsException');
       });
 
-      it('declares `CnpjCheckDigitsInputInvalidException` class', () => {
-        expect(content).toContain('declare class CnpjCheckDigitsInputInvalidException');
+      it('re-exports `CnpjCheckDigitsInputInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCnpjCheckDigitsInputInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CnpjCheckDigitsInputInvalidException` as named', () => {

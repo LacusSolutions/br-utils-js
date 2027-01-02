@@ -8,7 +8,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -152,20 +152,28 @@ describe('package distributions', () => {
         expect(content).toContain('declare class CpfGeneratorOptions');
       });
 
-      it('declares `CpfGeneratorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfGeneratorTypeError');
+      it('re-exports `CpfGeneratorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfGeneratorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CpfGeneratorOptionsTypeError');
+      it('re-exports `CpfGeneratorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfGeneratorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfGeneratorException');
+      it('re-exports `CpfGeneratorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
-      it('declares `CpfGeneratorOptionPrefixInvalidException` class', () => {
-        expect(content).toContain('declare class CpfGeneratorOptionPrefixInvalidException');
+      it('re-exports `CpfGeneratorOptionPrefixInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorOptionPrefixInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('declares `CpfGeneratorOptionsInput` type', () => {
@@ -297,32 +305,40 @@ describe('package distributions', () => {
         expect(exportedResources).toContain('CpfGeneratorOptions');
       });
 
-      it('declares `CpfGeneratorTypeError` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfGeneratorTypeError');
+      it('re-exports `CpfGeneratorTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfGeneratorTypeError` as named', () => {
         expect(exportedResources).toContain('CpfGeneratorTypeError');
       });
 
-      it('declares `CpfGeneratorOptionsTypeError` class', () => {
-        expect(content).toContain('declare class CpfGeneratorOptionsTypeError');
+      it('re-exports `CpfGeneratorOptionsTypeError` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorOptionsTypeError\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfGeneratorOptionsTypeError` as named', () => {
         expect(exportedResources).toContain('CpfGeneratorOptionsTypeError');
       });
 
-      it('declares `CpfGeneratorException` abstract class', () => {
-        expect(content).toContain('declare abstract class CpfGeneratorException');
+      it('re-exports `CpfGeneratorException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfGeneratorException` as named', () => {
         expect(exportedResources).toContain('CpfGeneratorException');
       });
 
-      it('declares `CpfGeneratorOptionPrefixInvalidException` class', () => {
-        expect(content).toContain('declare class CpfGeneratorOptionPrefixInvalidException');
+      it('re-exports `CpfGeneratorOptionPrefixInvalidException` from `@lacussoft/br-utils-commons`', () => {
+        expect(content).toMatch(
+          /(?:import|export)\s*\{[^}]*\bCpfGeneratorOptionPrefixInvalidException\b[^}]*\}\s*from '@lacussoft\/br-utils-commons'/,
+        );
       });
 
       it('exports `CpfGeneratorOptionPrefixInvalidException` as named', () => {

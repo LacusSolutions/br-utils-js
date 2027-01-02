@@ -118,7 +118,7 @@ Follow [package architecture](package-architecture.md):
 
 - Choose the layout for the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator).
 - Implement the facade function (Val/Fmt/Gen) or main class (DV) or re-export modules (Aggregator).
-- Write `exceptions.ts` with abstract base classes + concrete subclasses; include `Object.setPrototypeOf`.
+- Add any new error classes to `packages/commons/src/exceptions.ts` under the shared hierarchy, then re-export the package's class names from `src/exceptions.ts` as explicit named exports.
 - Write `types.ts` for all TypeScript types and input shapes.
 - Write `index.esm.ts`, `index.cjs.ts`, `index.umd.ts` per archetype pattern.
 - Add JSDoc per [JSDoc conventions](jsdoc.md).

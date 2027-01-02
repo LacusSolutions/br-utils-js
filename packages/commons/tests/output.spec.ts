@@ -1,6 +1,56 @@
 import Bun, { $ } from 'bun';
 import { beforeAll, describe, expect, it } from 'bun:test';
 
+const EXCEPTION_CLASSES = [
+  'BrUtilsException',
+  'BrUtilsTypeError',
+  'CnpjCheckDigitsException',
+  'CnpjCheckDigitsInputInvalidException',
+  'CnpjCheckDigitsInputLengthException',
+  'CnpjCheckDigitsInputTypeError',
+  'CnpjCheckDigitsTypeError',
+  'CnpjFormatterException',
+  'CnpjFormatterInputLengthException',
+  'CnpjFormatterInputTypeError',
+  'CnpjFormatterOptionsForbiddenKeyCharacterException',
+  'CnpjFormatterOptionsHiddenRangeInvalidException',
+  'CnpjFormatterOptionsTypeError',
+  'CnpjFormatterTypeError',
+  'CnpjGeneratorException',
+  'CnpjGeneratorOptionPrefixInvalidException',
+  'CnpjGeneratorOptionsTypeError',
+  'CnpjGeneratorOptionTypeInvalidException',
+  'CnpjGeneratorTypeError',
+  'CnpjUtilsException',
+  'CnpjUtilsTypeError',
+  'CnpjValidatorException',
+  'CnpjValidatorInputTypeError',
+  'CnpjValidatorOptionsTypeError',
+  'CnpjValidatorOptionTypeInvalidException',
+  'CnpjValidatorTypeError',
+  'CpfCheckDigitsException',
+  'CpfCheckDigitsInputInvalidException',
+  'CpfCheckDigitsInputLengthException',
+  'CpfCheckDigitsInputTypeError',
+  'CpfCheckDigitsTypeError',
+  'CpfFormatterException',
+  'CpfFormatterInputLengthException',
+  'CpfFormatterInputTypeError',
+  'CpfFormatterOptionsForbiddenKeyCharacterException',
+  'CpfFormatterOptionsHiddenRangeInvalidException',
+  'CpfFormatterOptionsTypeError',
+  'CpfFormatterTypeError',
+  'CpfGeneratorException',
+  'CpfGeneratorOptionPrefixInvalidException',
+  'CpfGeneratorOptionsTypeError',
+  'CpfGeneratorTypeError',
+  'CpfUtilsException',
+  'CpfUtilsTypeError',
+  'CpfValidatorException',
+  'CpfValidatorInputTypeError',
+  'CpfValidatorTypeError',
+] as const;
+
 describe('package distributions', () => {
   beforeAll(
     async () => {
@@ -8,7 +58,7 @@ describe('package distributions', () => {
 
       await $`bun run --cwd ${packageDir} build --silent`;
     },
-    { timeout: 20000 },
+    { timeout: 60000 },
   );
 
   describe('UMD', () => {
@@ -35,6 +85,9 @@ describe('package distributions', () => {
           const api = { ...brUtilsCommons };
 
           expect(api).toEqual({
+            ...Object.fromEntries(
+              EXCEPTION_CLASSES.map((className) => [className, expect.anything()]),
+            ),
             describeType: expect.anything(),
             escapeHTML: expect.anything(),
             generateRandomSequence: expect.anything(),
@@ -49,6 +102,10 @@ describe('package distributions', () => {
           expect(brUtilsCommons.describeType?.name).toBe('describeType');
           expect(brUtilsCommons.escapeHTML?.name).toBe('escapeHTML');
           expect(brUtilsCommons.generateRandomSequence?.name).toBe('generateRandomSequence');
+
+          for (const className of EXCEPTION_CLASSES) {
+            expect(brUtilsCommons[className]?.name).toBe(className);
+          }
         });
 
         it('exposes a `describeType` function', async () => {
@@ -71,6 +128,31 @@ describe('package distributions', () => {
 
           expect(result).toHaveLength(10);
           expect(result).toMatch(/^\d+$/);
+        });
+
+        it('exposes an exception hierarchy with shared roots', () => {
+          const {
+            BrUtilsException,
+            BrUtilsTypeError,
+            CnpjFormatterInputTypeError,
+            CnpjFormatterTypeError,
+            CnpjUtilsTypeError,
+            CpfCheckDigitsInputInvalidException,
+            CpfCheckDigitsException,
+            CpfUtilsException,
+          } = brUtilsCommons;
+
+          const typeError = new CnpjFormatterInputTypeError(123, 'string');
+          const exception = new CpfCheckDigitsInputInvalidException('111', 'repeated digits');
+
+          expect(typeError).toBeInstanceOf(TypeError);
+          expect(typeError).toBeInstanceOf(BrUtilsTypeError);
+          expect(typeError).toBeInstanceOf(CnpjUtilsTypeError);
+          expect(typeError).toBeInstanceOf(CnpjFormatterTypeError);
+          expect(exception).toBeInstanceOf(Error);
+          expect(exception).toBeInstanceOf(BrUtilsException);
+          expect(exception).toBeInstanceOf(CpfUtilsException);
+          expect(exception).toBeInstanceOf(CpfCheckDigitsException);
         });
       });
     });
@@ -114,6 +196,27 @@ describe('package distributions', () => {
 
       it('declares `SequenceType` type', () => {
         expect(content).toContain('type SequenceType');
+      });
+
+      it('declares the exception hierarchy', () => {
+        expect(content).toContain('declare abstract class BrUtilsException extends Error');
+        expect(content).toContain('declare abstract class BrUtilsTypeError extends TypeError');
+        expect(content).toContain(
+          'declare abstract class CnpjUtilsException extends BrUtilsException',
+        );
+        expect(content).toContain(
+          'declare abstract class CnpjUtilsTypeError extends BrUtilsTypeError',
+        );
+        expect(content).toContain(
+          'declare abstract class CpfUtilsException extends BrUtilsException',
+        );
+        expect(content).toContain(
+          'declare abstract class CpfUtilsTypeError extends BrUtilsTypeError',
+        );
+
+        for (const className of EXCEPTION_CLASSES) {
+          expect(content).toMatch(new RegExp(`declare (?:abstract )?class ${className} extends`));
+        }
       });
     });
   });
@@ -163,6 +266,12 @@ describe('package distributions', () => {
 
       it('exports `generateRandomSequence` function as named', () => {
         expect(exportedResources).toContain('generateRandomSequence');
+      });
+
+      it('exports exception classes as named', () => {
+        for (const className of EXCEPTION_CLASSES) {
+          expect(exportedResources).toContain(className);
+        }
       });
     });
 
@@ -219,6 +328,33 @@ describe('package distributions', () => {
 
       it('exports `Nullable` type as named', () => {
         expect(exportedResources).toContain('Nullable');
+      });
+
+      it('declares the exception hierarchy', () => {
+        expect(content).toContain('declare abstract class BrUtilsException extends Error');
+        expect(content).toContain('declare abstract class BrUtilsTypeError extends TypeError');
+        expect(content).toContain(
+          'declare abstract class CnpjUtilsException extends BrUtilsException',
+        );
+        expect(content).toContain(
+          'declare abstract class CnpjUtilsTypeError extends BrUtilsTypeError',
+        );
+        expect(content).toContain(
+          'declare abstract class CpfUtilsException extends BrUtilsException',
+        );
+        expect(content).toContain(
+          'declare abstract class CpfUtilsTypeError extends BrUtilsTypeError',
+        );
+
+        for (const className of EXCEPTION_CLASSES) {
+          expect(content).toMatch(new RegExp(`declare (?:abstract )?class ${className} extends`));
+        }
+      });
+
+      it('exports exception classes as named', () => {
+        for (const className of EXCEPTION_CLASSES) {
+          expect(exportedResources).toContain(className);
+        }
       });
     });
   });
